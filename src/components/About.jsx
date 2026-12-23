@@ -78,7 +78,7 @@ export default function About() {
                 <strong>Bansal College of Engineering</strong>, Bhopal. Currently in Semester 5, I specialize in combining data science techniques with modern web application frameworks to create software that solves real problems.
               </p>
               <p>
-                My journey began with <strong>C and C++</strong>, where I built fundamental CLI tools and games like Snake and Tic-Tac-Toe. It quickly expanded into <strong>Python, Data Science, and Machine Learning</strong> libraries like Pandas, NumPy, Scikit-learn, and NLTK — resulting in projects like <em>Sentify</em> (sentiment analysis) and <em>MusafirHub</em> (travel booking analytics).
+                My journey began with <strong>C and C++</strong>, where I built fundamental CLI tools and games like Snake and Tic-Tac-Toe. It quickly expanded into <strong>Python, Data Science, and Machine Learning</strong> libraries like Pandas, NumPy, Scikit-learn, VADER, and Streamlit — resulting in projects like <em>Sentify</em> (e-commerce sentiment &amp; rating analyzer with Gemini AI and an Android APK) and <em>MusafirHub</em> (travel booking analytics).
               </p>
               <p>
                 Beyond academics, I have hands-on client experience delivering web applications and branding for a Mumbai-based civil construction company, and I actively compete in state-level technical exhibitions and hackathons.

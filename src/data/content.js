@@ -36,23 +36,128 @@ export const projects = [
   {
     id: 'sentify',
     name: 'Sentify',
-    year: '2025',
+    subtitle: 'E-Commerce Product Sentiment & Rating Analyzer',
+    year: '2025 – 2026',
+    version: 'v1.0.5',
+    apkVersion: 'v1.0.4',
     category: 'ds',
-    badge: 'Minor Project',
-    icon: '📊',
-    tags: ['Python', 'NLTK', 'VADER', 'Flask', 'Seaborn', 'NLP'],
-    summary: 'E-commerce review sentiment analysis tool that classifies feedback and returns clear product verdicts.',
-    description: 'Sentify takes product review links or raw feedback text, processes the content using NLTK and VADER sentiment lexicons, and generates visual sentiment trends and word clouds. Shoppers get an instant verdict (Good, Average, or Best) to make confident purchase decisions.',
+    badge: 'Minor Project • v1.0.5',
+    icon: '🔍',
+    customView: 'sentify',
+    tags: ['Python', 'Streamlit', 'vaderSentiment', 'Gemini AI', 'SerpApi', 'SQLite', 'Pandas', 'Seaborn', 'WordCloud', 'Docker', 'Android (Kotlin)'],
+    summary: 'Paste an Amazon or Flipkart link to expose hidden complaints, flag rating-vs-text mismatches, and get a clear GOOD / AVERAGE / WASTE verdict with a 0–100 Trust Score.',
+    description: 'Star ratings alone can mislead — a 4.2★ product can still hide serious issues with size, fabric, battery drain, leakage, or late delivery. Sentify accepts a single Amazon or Flipkart product link, fetches live reviews via SerpApi (cached locally in SQLite WAL mode), scores text with offline-safe vaderSentiment, detects rating-vs-text contradictions, classifies category-specific complaint drivers across 5 domains, and delivers an explainable GOOD / AVERAGE / WASTE verdict backed by Gemini AI summaries and 6 visual charts — shipped as both a Dockerized web app and a Kotlin Android APK.',
     highlights: [
-      'NLP sentiment classification pipeline built with VADER and NLTK',
-      'Interactive visual outputs: word clouds, sentiment distributions, and rating trends',
-      'Lightweight Flask API backend with responsive web interface',
-      'Reduces purchase research time for e-commerce customers'
+      'SSRF-safe single-link parser supporting Amazon & Flipkart URLs with automatic ASIN / PID extraction',
+      'Offline-safe vaderSentiment scoring + rating-vs-text mismatch detection (e.g. 5★ with negative text or 1★ with praise)',
+      'Auto-detected multi-domain complaint & praise drivers across Fashion, Electronics, Home & Kitchen, Beauty & General',
+      '0–100 Trust Score (60% text sentiment + 40% star rating) with up to −6 pt mismatch transparency adjustment',
+      'Batched Gemini AI executive summaries (gemini-3.1-flash-lite) with SQLite caching and deterministic rule-based fallback',
+      '6 visual analytics: sentiment donut, 1★–5★ rating bar, mismatch heatmap, complaint drivers & positive/negative word clouds',
+      'Server-side SerpApi live fetching with SQLite WAL caching — zero API keys ever requested from end users',
+      'Containerized Docker deployment on Render plus native Kotlin Android WebView APK (v1.0.4) with shimmer skeleton loader'
     ],
-    status: 'Completed',
-    statusClass: 'status-done',
-    github: 'https://github.com/satyamgonkar/Portfolio',
-    featured: true
+    status: 'Live',
+    statusClass: 'status-live',
+    github: 'https://github.com/satyamgonkar/Sentify',
+    liveUrl: 'https://sentify-1qxm.onrender.com/',
+    apkUrl: 'https://github.com/satyamgonkar/Sentify/releases/tag/v1.0.4',
+    apkDownloadUrl: 'https://github.com/satyamgonkar/Sentify/releases/download/v1.0.4/Sentify.apk',
+    featured: true,
+    caseStudy: {
+      platforms: ['Amazon', 'Flipkart'],
+      quickStats: [
+        { value: '60 / 40', label: 'Text vs. Rating Split' },
+        { value: '5', label: 'Product Categories' },
+        { value: '6', label: 'Analytics Charts' },
+        { value: '15', label: 'Automated Tests' }
+      ],
+      pipeline: [
+        { step: '01', title: 'Validate URL', desc: 'SSRF-safe parser detects Amazon / Flipkart & extracts ASIN or PID.' },
+        { step: '02', title: 'Cache or Fetch', desc: 'Checks SQLite WAL cache first; fetches live reviews via SerpApi on miss.' },
+        { step: '03', title: 'Preprocess Text', desc: 'Cleans URLs/HTML while keeping punctuation & negations for VADER.' },
+        { step: '04', title: 'Score Sentiment', desc: 'Labels each review Positive, Neutral, or Negative with compound score.' },
+        { step: '05', title: 'Mismatch Check', desc: 'Flags 4★–5★ negative reviews and 1★–2★ positive contradictions.' },
+        { step: '06', title: 'Tag Drivers', desc: 'Auto-detects category and maps complaint & praise aspect keywords.' },
+        { step: '07', title: 'Visualize Data', desc: 'Generates donut, rating bar, heatmap, driver bars & word clouds.' },
+        { step: '08', title: 'Verdict & AI Brief', desc: 'Computes Trust Score, GOOD / AVERAGE / WASTE & Gemini summary.' }
+      ],
+      verdicts: [
+        {
+          label: 'GOOD',
+          color: '#1E9B55',
+          criteria: 'Trust Score ≥ 65 & Negative < 25%',
+          meaning: 'Positive review sentiment aligns strongly with star ratings.'
+        },
+        {
+          label: 'AVERAGE',
+          color: '#E09F24',
+          criteria: 'Trust Score 45–64 (or notable negative share)',
+          meaning: 'Decent stars on the surface, but recurring complaints worth reviewing.'
+        },
+        {
+          label: 'WASTE',
+          color: '#D64545',
+          criteria: 'Trust Score < 45 or Negative ≥ 45%',
+          meaning: 'High buyer dissatisfaction; risky purchase to avoid.'
+        }
+      ],
+      categories: [
+        {
+          id: 'fashion',
+          label: 'Fashion & Apparel',
+          drivers: ['Size / Fit', 'Quality & Fabric', 'Colour Mismatch', 'Stitching & Durability', 'Delivery & Packaging']
+        },
+        {
+          id: 'electronics',
+          label: 'Electronics & Audio',
+          drivers: ['Battery & Charging', 'Performance & Bugs', 'Sound / Display', 'Build Quality', 'Delivery & Packaging', 'Value for Money']
+        },
+        {
+          id: 'home_kitchen',
+          label: 'Home & Kitchen',
+          drivers: ['Build & Material', 'Leakage & Insulation', 'Durability & Ease of Use', 'Size / Capacity', 'Delivery & Packaging']
+        },
+        {
+          id: 'beauty',
+          label: 'Beauty & Personal Care',
+          drivers: ['Effectiveness / Results', 'Skin Reaction & Safety', 'Texture & Fragrance', 'Packaging & Authenticity', 'Delivery & Transit']
+        },
+        {
+          id: 'general',
+          label: 'General E-Commerce',
+          drivers: ['Quality & Build', 'Performance & Usability', 'Accuracy vs Description', 'Delivery & Packaging', 'Price & Value', 'Customer Support']
+        }
+      ],
+      visuals: [
+        { icon: '🍩', title: 'Sentiment Share Donut', desc: 'Positive / Neutral / Negative % breakdown with review count.' },
+        { icon: '📊', title: '1★–5★ Rating Distribution', desc: 'Percentage bar chart exposing rating skew.' },
+        { icon: '🔥', title: 'Mismatch Heatmap', desc: 'Seaborn crosstab of star ratings vs. VADER sentiment labels.' },
+        { icon: '⚠️', title: 'Top Complaint Drivers', desc: 'Horizontal bar chart of negative aspect mentions and share.' },
+        { icon: '💚', title: 'Positive Word Cloud', desc: 'Stopword-filtered terms praised most by happy buyers.' },
+        { icon: '❤️', title: 'Negative Word Cloud', desc: 'Recurring complaint vocabulary surfaced in negative reviews.' }
+      ],
+      modules: [
+        { path: 'app.py', desc: 'Streamlit dashboard UI, verdict cards, venom animations & dialogs' },
+        { path: 'src/url_parser.py', desc: 'SSRF-safe Amazon/Flipkart validator, ASIN & PID extractor' },
+        { path: 'src/fetchers/live_api.py', desc: 'Live SerpApi adapter for Amazon & Flipkart review schemas' },
+        { path: 'src/cache.py', desc: 'SQLite WAL-mode cache for review bundles & Gemini insights' },
+        { path: 'src/nlp.py', desc: 'Text cleaning & offline-safe vaderSentiment polarity scorer' },
+        { path: 'src/aspects.py', desc: '5-domain category detection & complaint/praise taxonomies' },
+        { path: 'src/analyzer.py', desc: 'Mismatch detection, driver aggregation, Trust Score & verdict engine' },
+        { path: 'src/gemini_insights.py', desc: 'Batched Gemini JSON insights with rule-based fallback' },
+        { path: 'src/visuals.py', desc: 'Matplotlib, Seaborn & WordCloud chart builders' },
+        { path: 'android/', desc: 'Kotlin WebView app (minSdk 26, shimmer skeleton, LOAD_NO_CACHE)' },
+        { path: 'Dockerfile & render.yaml', desc: 'Non-root container setup with health check on Render' },
+        { path: 'tests/', desc: '15 pytest unit & integration tests across parser, API & analyzer' }
+      ],
+      limitations: [
+        'Sarcasm, slang, and Hinglish (mixed-language) reviews can reduce lexicon accuracy.',
+        'Keyword-based aspect matching is fast & explainable but may miss subtle phrasing.',
+        'Live review volume depends on SerpApi & platform availability/quotas.'
+      ],
+      team: ['Satyam Gonkar', 'Pratham Thakur', 'Priya Lowanshi', 'Rajnandani Rajput']
+    }
   },
   {
     id: 'musafirhub',
@@ -310,8 +415,8 @@ export const timeline = [
   { year: '2022', title: 'Class 10 — Govt. Excellence School Barghat', desc: 'Scored excellent marks under MP Board with strong math and science foundation.' },
   { year: '2024', title: 'Class 12 — Govt. Excellence School Barghat', desc: 'Completed higher secondary education and commenced B.Tech in CSE at Bansal College of Engineering (RGPV).' },
   { year: '2024', title: 'First Lines of Code in C & C++', desc: 'Mastered core programming concepts: variables, loops, arrays, pointers, and created CLI games (Snake, Tic Tac Toe).' },
-  { year: '2025', title: 'Certifications & Early Projects', desc: 'Earned Microsoft Excel & Cisco IoT certifications. Built Sentify (NLP), MusafirHub (ML Travel), and completed Mumbai Civil Builder freelance gig.' },
-  { year: '2026', title: 'Competitions & Advanced ML Focus', desc: 'Won 1st Prize at TechnoVision 2026, Grand Finalist at Ideathon 2026 (PIMR), and earned SSRGSP Cyber Security & AI/ML certification.' }
+  { year: '2025', title: 'Certifications & Early Projects', desc: 'Earned Microsoft Excel & Cisco IoT certifications. Started Sentify (NLP), built MusafirHub (ML Travel), and delivered the Mumbai Civil Builder freelance website.' },
+  { year: '2026', title: 'Competitions, Live Deployments & ML Focus', desc: 'Won 1st Prize at TechnoVision 2026, Grand Finalist at Ideathon 2026 (PIMR), earned SSRGSP Cyber Security & AI/ML certification, and shipped Sentify v1.0.5 (Streamlit, Gemini AI, Docker & Android APK).' }
 ]
 
 export const certifications = [
@@ -328,7 +433,7 @@ export const faqs = [
   },
   {
     q: 'Which project showcases your Data Science skills best?',
-    a: 'Sentify and MusafirHub. Sentify covers NLP text pre-processing, VADER sentiment scoring, and Flask rendering. MusafirHub includes demand forecasting with Scikit-learn, fraud detection logic, and user segmentation.'
+    a: 'Sentify and MusafirHub. Sentify pairs vaderSentiment, rating-vs-text mismatch detection, 5-domain complaint drivers, and Gemini AI summaries inside a Dockerized Streamlit dashboard and Kotlin Android app. MusafirHub adds demand forecasting with Scikit-learn, fraud detection logic, and user segmentation.'
   },
   {
     q: 'Can you work on freelance or client projects?',
