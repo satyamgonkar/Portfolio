@@ -44,7 +44,6 @@ export default function Hero() {
 
         <div className="hero-stats-card">
           <div className="stats-header">
-            <span className="code-tag">// Quick Stats</span>
             <h3>Key Highlights</h3>
           </div>
 

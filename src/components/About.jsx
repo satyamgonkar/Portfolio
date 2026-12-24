@@ -14,7 +14,6 @@ export default function About() {
     <section className="section-padding" id="about">
       <div className="wrap">
         <div className="section-heading">
-          <span className="section-subtitle">// About Me</span>
           <h2 className="section-title">
             The Story Behind <span className="gradient-text">The Code.</span>
           </h2>

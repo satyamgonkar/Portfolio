@@ -32,7 +32,6 @@ export default function Skills() {
     <section className="section-padding section-alt" id="skills">
       <div className="wrap">
         <div className="section-heading">
-          <span className="section-subtitle">// Technical Skills</span>
           <h2 className="section-title">
             My Technical <span className="gradient-text">Arsenal.</span>
           </h2>
@@ -45,7 +44,6 @@ export default function Skills() {
         <div className="skills-two-col">
           {/* Skill Bars */}
           <div className="skill-bars-card" ref={barsRef}>
-            <span className="code-tag">// Proficiency Overview</span>
             <h3>Core Proficiency</h3>
 
             <div className="bars-list">
@@ -67,7 +65,6 @@ export default function Skills() {
 
           {/* Concepts Grid */}
           <div className="concepts-card">
-            <span className="code-tag">// Fundamentals</span>
             <h3>Computer Science Concepts</h3>
 
             <div className="concepts-grid">

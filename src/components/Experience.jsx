@@ -5,7 +5,6 @@ export default function Experience() {
     <section className="section-padding section-alt" id="experience">
       <div className="wrap">
         <div className="section-heading">
-          <span className="section-subtitle">// Real World Experience</span>
           <h2 className="section-title">
             Where I've <span className="gradient-text">Made An Impact.</span>
           </h2>
@@ -60,7 +59,6 @@ export default function Experience() {
         {/* Competitions & Achievements Showcase */}
         <div className="achievements-section">
           <div className="achievements-header">
-            <span className="code-tag">// Awards & Competition Wins</span>
             <h3>Honors & Recognition</h3>
           </div>
 

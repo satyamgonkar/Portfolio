@@ -442,14 +442,6 @@ header.scrolled {
   margin-bottom: 24px;
 }
 
-.code-tag {
-  font-family: monospace;
-  font-size: 0.8rem;
-  color: var(--accent-purple);
-  display: block;
-  margin-bottom: 4px;
-}
-
 .stats-header h3 {
   font-size: 1.3rem;
 }
@@ -520,14 +512,6 @@ header.scrolled {
 
 .section-heading {
   margin-bottom: 48px;
-}
-
-.section-subtitle {
-  font-family: monospace;
-  font-size: 0.88rem;
-  color: var(--accent-purple);
-  display: block;
-  margin-bottom: 6px;
 }
 
 .section-title {

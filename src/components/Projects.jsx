@@ -33,7 +33,6 @@ export default function Projects({ openModal }) {
     <section className="section-padding" id="projects">
       <div className="wrap">
         <div className="section-heading">
-          <span className="section-subtitle">// Portfolio Showcase</span>
           <h2 className="section-title">
             Projects I've <span className="gradient-text">Built & Loved.</span>
           </h2>

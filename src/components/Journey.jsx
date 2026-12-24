@@ -5,7 +5,6 @@ export default function Journey() {
     <section className="section-padding" id="journey">
       <div className="wrap">
         <div className="section-heading">
-          <span className="section-subtitle">// Educational Journey</span>
           <h2 className="section-title">
             Timeline & <span className="gradient-text">Milestones.</span>
           </h2>

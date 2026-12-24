@@ -71,7 +71,6 @@ export default function Contact({ openModal }) {
     <section className="section-padding" id="contact">
       <div className="wrap">
         <div className="section-heading">
-          <span className="section-subtitle">// Get In Touch</span>
           <h2 className="section-title">
             Let's <span className="gradient-text">Connect.</span>
           </h2>

@@ -12,7 +12,6 @@ export default function Faq() {
     <section className="section-padding section-alt" id="faq">
       <div className="wrap">
         <div className="section-heading">
-          <span className="section-subtitle">// FAQ</span>
           <h2 className="section-title">
             Frequently Asked <span className="gradient-text">Questions.</span>
           </h2>
