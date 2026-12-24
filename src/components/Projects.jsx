@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { projects } from '../data/content'
 import { SentifyCardBanner } from './SentifyShowcase'
+import { SnakeCardBanner } from './SnakeShowcase'
 
 export default function Projects({ openModal }) {
   const [searchTerm, setSearchTerm] = useState('')
@@ -92,14 +93,20 @@ export default function Projects({ openModal }) {
           ) : (
             filteredProjects.map((project) => {
               const isSentify = project.customView === 'sentify'
+              const isSnake = project.customView === 'snake'
+              const isShowcase = isSentify || isSnake
+              const showcaseClass = isSentify ? 'sentify' : isSnake ? 'snake' : ''
+              const tagLimit = isSentify ? 7 : 6
 
               return (
                 <article
                   key={project.id}
-                  className={`project-card ${isSentify ? 'project-card-sentify' : ''}`}
+                  className={`project-card ${isShowcase ? `project-card-${showcaseClass}` : ''}`}
                 >
                   {isSentify ? (
                     <SentifyCardBanner project={project} />
+                  ) : isSnake ? (
+                    <SnakeCardBanner project={project} />
                   ) : (
                     <div className="project-banner">
                       <div className="proj-icon">{project.icon}</div>
@@ -113,8 +120,8 @@ export default function Projects({ openModal }) {
                   <div className="project-body">
                     <div className="project-meta">
                       <span className="project-year">{project.year}</span>
-                      {isSentify && project.subtitle && (
-                        <span className="sentify-meta-tag">{project.subtitle}</span>
+                      {isShowcase && project.subtitle && (
+                        <span className={`${showcaseClass}-meta-tag`}>{project.subtitle}</span>
                       )}
                     </div>
 
@@ -122,24 +129,24 @@ export default function Projects({ openModal }) {
                     <p className="project-summary">{project.summary}</p>
 
                     <div className="project-tags">
-                      {(isSentify ? project.tags.slice(0, 7) : project.tags).map((tag, i) => (
+                      {(isShowcase ? project.tags.slice(0, tagLimit) : project.tags).map((tag, i) => (
                         <span
                           key={i}
-                          className={`tech-tag ${isSentify ? 'tech-tag-sentify' : ''}`}
+                          className={`tech-tag ${isShowcase ? `tech-tag-${showcaseClass}` : ''}`}
                         >
                           {tag}
                         </span>
                       ))}
-                      {isSentify && project.tags.length > 7 && (
-                        <span className="tech-tag tech-tag-more">
-                          +{project.tags.length - 7} more
+                      {isShowcase && project.tags.length > tagLimit && (
+                        <span className={`tech-tag tech-tag-more ${isSnake ? 'tech-tag-more-snake' : ''}`}>
+                          +{project.tags.length - tagLimit} more
                         </span>
                       )}
                     </div>
 
                     <div className="project-card-footer">
                       <button
-                        className={`btn-details ${isSentify ? 'btn-details-sentify' : ''}`}
+                        className={`btn-details ${isShowcase ? `btn-details-${showcaseClass}` : ''}`}
                         onClick={() =>
                           openModal({
                             customView: project.customView,
@@ -156,11 +163,12 @@ export default function Projects({ openModal }) {
                             liveUrl: project.liveUrl,
                             apkUrl: project.apkUrl,
                             apkDownloadUrl: project.apkDownloadUrl,
+                            readmeUrl: project.readmeUrl,
                             caseStudy: project.caseStudy
                           })
                         }
                       >
-                        {isSentify ? 'Explore Case Study →' : 'Read Full Details →'}
+                        {isShowcase ? 'Explore Case Study →' : 'Read Full Details →'}
                       </button>
 
                       {isSentify && (
@@ -193,6 +201,31 @@ export default function Projects({ openModal }) {
                               className="sentify-quick-link"
                             >
                               GitHub
+                            </a>
+                          )}
+                        </div>
+                      )}
+
+                      {isSnake && (
+                        <div className="snake-card-links">
+                          {project.github && (
+                            <a
+                              href={project.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="snake-quick-link primary"
+                            >
+                              GitHub ↗
+                            </a>
+                          )}
+                          {project.readmeUrl && (
+                            <a
+                              href={project.readmeUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="snake-quick-link"
+                            >
+                              Build
                             </a>
                           )}
                         </div>

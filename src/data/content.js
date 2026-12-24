@@ -246,23 +246,117 @@ export const projects = [
   {
     id: 'snake-game',
     name: 'Snake Game in C',
-    year: '2024',
+    subtitle: 'Terminal Arcade Engine with Linked-List Body & Speed Scaling',
+    year: '2024 – 2026',
+    version: 'C11',
     category: 'cpp',
-    badge: 'Game Engine',
+    badge: 'Game Engine • C11',
     icon: '🐍',
-    tags: ['C', 'CLI', 'Algorithms', 'Data Structures'],
-    summary: 'Classic arcade Snake game developed in C with dynamic score tracking and speed scaling.',
-    description: 'A classic Snake game engine written in pure C. Features continuous smooth input handling, speed escalation as score increases, wall collision, self-biting detection, and high score persistence.',
+    customView: 'snake',
+    tags: ['C11', 'Linked List', 'CLI', 'Algorithms', 'Win32 API', 'POSIX termios', 'Makefile', 'Unit Tests'],
+    summary: 'Classic 32×18 terminal Snake game written in pure C11 with non-blocking WASD/Arrow input, reverse-direction guard, progressive speed scaling, and persistent high scores.',
+    description: 'A modular terminal Snake game engine built in pure C11 with zero external libraries. The snake body uses a dynamic singly linked list that grows cleanly on food consumption and frees all memory on restart or exit. Features cross-platform non-blocking input (Win32 <conio.h> and POSIX <termios.h>), a reverse-direction guard against rapid two-key self-reversals, deterministic full-board food spawn fallback, flicker-free console rendering, persistent highscore.txt storage, and 6 automated unit tests compiled cleanly under -Wall -Wextra -Werror.',
     highlights: [
-      'Grid-based rendering and memory-efficient snake segment linked structure',
-      'Real-time keyboard input handling without blocking main execution',
-      'Progressive difficulty scaling based on score threshold',
-      'Includes game-over animation and instant restart capabilities'
+      'Dynamic Segment linked-list body with clean O(1) head prepend and safe memory teardown',
+      'Cross-platform non-blocking keyboard input supporting W/A/S/D and arrow keys on Windows & POSIX',
+      'Reverse-direction guard anchored to last committed tick direction to block rapid 2-key reversals',
+      'Progressive speed scaling: frame delay drops by 10ms per food (170ms down to 60ms) at +10 pts/food',
+      'Wall and self-collision checks allowing legal movement onto the vacating tail cell on normal ticks',
+      'Deterministic fallback food scan when the board fills up, plus persistent highscore.txt file I/O',
+      'Verified with 6/6 automated C unit tests under gcc -Wall -Wextra -Werror -std=c11 and Makefile targets'
     ],
-    status: 'Completed',
-    statusClass: 'status-done',
+    status: '6/6 Tests',
+    statusClass: 'status-live',
     github: 'https://github.com/satyamgonkar/Snake-Game-C',
-    featured: false
+    readmeUrl: 'https://github.com/satyamgonkar/Snake-Game-C#build--run',
+    featured: true,
+    caseStudy: {
+      quickStats: [
+        { value: '32 × 18', label: 'Board Grid (576 Cells)' },
+        { value: '170→60ms', label: 'Speed Scaling Range' },
+        { value: '6 / 6', label: 'Unit Tests Passed' },
+        { value: '0', label: 'External Libraries' }
+      ],
+      mechanics: [
+        {
+          key: 'movement',
+          label: 'MOVEMENT',
+          criteria: 'Linked-List + Turn Guard',
+          meaning: 'Prepends a new head each tick and ignores 180° turns against the last committed direction.'
+        },
+        {
+          key: 'scoring',
+          label: 'SCORING',
+          criteria: '+10 pts • −10ms / Food',
+          meaning: 'Skips tail trimming to grow, ramps speed toward 60ms, and updates high_score live.'
+        },
+        {
+          key: 'collision',
+          label: 'COLLISION',
+          criteria: 'Wall, Self & Full Board',
+          meaning: 'Flags bounds hits and body overlaps while allowing moves into the vacating tail cell.'
+        }
+      ],
+      loopSteps: [
+        { step: '01', title: 'Init State', desc: 'Loads highscore.txt and spawns a 4-segment linked list centered on the grid.' },
+        { step: '02', title: 'Render Grid', desc: 'Moves cursor to (0,0) and draws the 32×18 HUD, borders, @ head, o body & * food.' },
+        { step: '03', title: 'Frame Delay', desc: 'Sleeps for state.delay_ms (170ms start, scaling down to 60ms as score rises).' },
+        { step: '04', title: 'Poll Input', desc: 'Drains buffered WASD/arrow keys without blocking; Q exits cleanly.' },
+        { step: '05', title: 'Step Engine', desc: 'Validates walls/self, handles growth, updates score & spawns next food safely.' },
+        { step: '06', title: 'Save & Replay', desc: 'Writes new high score to disk, clears buffer on game over, and awaits R or Q.' }
+      ],
+      explorerTabs: [
+        {
+          id: 'controls',
+          label: 'Controls',
+          items: [
+            { title: 'W / ↑', desc: 'Turn snake upward' },
+            { title: 'S / ↓', desc: 'Turn snake downward' },
+            { title: 'A / ←', desc: 'Turn snake left' },
+            { title: 'D / →', desc: 'Turn snake right' },
+            { title: 'R', desc: 'Instant replay on Game Over' },
+            { title: 'Q', desc: 'Quit & restore console cursor' }
+          ]
+        },
+        {
+          id: 'windows',
+          label: 'Windows (MinGW)',
+          code: 'gcc -Wall -Wextra -Werror -std=c11 -Iinclude \\\n  src/main.c src/snake.c src/render.c src/input.c src/highscore.c -o snake.exe\n.\\snake.exe'
+        },
+        {
+          id: 'posix',
+          label: 'Linux / macOS',
+          code: 'make\n./snake\n\n# Or run unit tests:\nmake test'
+        },
+        {
+          id: 'tests',
+          label: 'Unit Tests (6/6)',
+          items: [
+            { title: 'test_init_and_movement', desc: 'Verifies initial length, clamped high score, and step advance' },
+            { title: 'test_reverse_direction_guard', desc: 'Blocks immediate and rapid 2-key 180° reversals' },
+            { title: 'test_food_growth_and_speed_scaling', desc: 'Confirms length +1, +10 score, −10ms delay & safe respawn' },
+            { title: 'test_wall_collision', desc: 'Ensures stepping past board boundary triggers game over' },
+            { title: 'test_self_collision', desc: 'Loops a 5-segment snake into its own body to trigger game over' },
+            { title: 'test_highscore_persistence', desc: 'Saves, reloads, removes file & defaults cleanly to 0' }
+          ]
+        }
+      ],
+      modules: [
+        { path: 'include/snake.h', desc: 'Board constants, Direction enum, Segment/GameState structs & prototypes' },
+        { path: 'src/main.c', desc: 'Main loop, cursor visibility, replay/quit flow & clean memory free' },
+        { path: 'src/snake.c', desc: 'Linked-list step, reverse guard, food fallback scan & collision checks' },
+        { path: 'src/render.c', desc: 'Flicker-free ASCII board renderer & full console clear on game over' },
+        { path: 'src/input.c', desc: 'Win32 <conio.h> & POSIX <termios.h> non-blocking keyboard handlers' },
+        { path: 'src/highscore.c', desc: 'Safe read/write persistence against highscore.txt' },
+        { path: 'tests/test_snake.c', desc: '6 automated assert-based unit tests covering core game mechanics' },
+        { path: 'Makefile', desc: 'Standard gcc build, test, and clean targets' }
+      ],
+      limitations: [
+        'Terminal ASCII rendering only (no SDL/OpenGL window); look depends on console font.',
+        'High score is stored in a plain local file (highscore.txt) without cloud sync.',
+        'Automated tests verify engine & file I/O; live keyboard play is tested interactively.'
+      ]
+    }
   },
   {
     id: 'tictactoe',
