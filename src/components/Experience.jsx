@@ -57,7 +57,7 @@ export default function Experience() {
         </div>
 
         {/* Competitions & Achievements Showcase */}
-        <div className="achievements-section">
+        <div className="achievements-section" id="achievements">
           <div className="achievements-header">
             <h3>Honors & Recognition</h3>
           </div>

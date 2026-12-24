@@ -85,7 +85,7 @@ export default function About() {
             </div>
 
             {/* Certifications strip */}
-            <div className="certifications-block">
+            <div className="certifications-block" id="certifications">
               <h4>Certifications & Credentials</h4>
               <div className="cert-chips">
                 {certifications.map((cert, idx) => (

@@ -1,6 +1,7 @@
 import ParticleCanvas from './ParticleCanvas'
 import Typewriter from './Typewriter'
-import { personalInfo, stats, typewriterWords } from '../data/content'
+import KeyHighlightsCard from './KeyHighlightsCard'
+import { personalInfo, typewriterWords } from '../data/content'
 
 export default function Hero() {
   return (
@@ -42,28 +43,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero-stats-card">
-          <div className="stats-header">
-            <h3>Key Highlights</h3>
-          </div>
-
-          <div className="stats-grid">
-            {stats.map((st, i) => (
-              <div key={i} className="stat-item">
-                <span className="stat-number">{st.count}</span>
-                <span className="stat-label">{st.label}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="featured-banner">
-            <div className="banner-icon">🏆</div>
-            <div className="banner-text">
-              <strong>TechnoVision 2026 Winner</strong>
-              <small>1st Prize in State-Level Project Expo</small>
-            </div>
-          </div>
-        </div>
+        <KeyHighlightsCard />
       </div>
     </section>
   )
