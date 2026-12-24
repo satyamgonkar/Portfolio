@@ -11,6 +11,7 @@ export const personalInfo = {
   email: 'gonkarsatyam0@gmail.com',
   linkedin: 'https://linkedin.com/in/satyamgonkar',
   github: 'https://github.com/satyamgonkar',
+  certificatesUrl: 'https://drive.google.com/drive/folders/1cXC7Cu6k_lkGoBqvsVBiPmC6uGIkf6ME?usp=sharing',
   availability: 'Open to Internships, Freelance Work & Collaborations'
 }
 

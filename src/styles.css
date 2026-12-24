@@ -568,6 +568,38 @@ header.scrolled {
 .kh-pill-certs { background: #7C3AED; }
 .kh-pill-awards { background: #C17F0E; }
 
+.kh-link-reset {
+  text-decoration: none;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+.kh-link-reset:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.12);
+}
+
+.kh-kpi-link {
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.16s ease, border-color 0.2s ease;
+}
+
+.kh-kpi-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-purple);
+}
+
+.kh-chip-link {
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.16s ease;
+}
+
+.kh-chip-link:hover {
+  border-color: var(--accent-purple);
+  color: var(--text-main);
+  transform: translateY(-1px);
+}
+
 .kh-weight-mini {
   display: flex;
   flex-direction: column;

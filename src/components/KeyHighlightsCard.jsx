@@ -1,4 +1,4 @@
-import { certifications, experienceData, projects } from '../data/content'
+import { certifications, experienceData, personalInfo, projects } from '../data/content'
 
 function KeyHighlightsLogo({ size = 42 }) {
   return (
@@ -96,7 +96,15 @@ export default function KeyHighlightsCard() {
         <div className="kh-banner-bottom">
           <div className="kh-triad" aria-label="Priority pillars: Projects, Certifications, Awards">
             <span className="kh-pill kh-pill-projects">PROJECTS</span>
-            <span className="kh-pill kh-pill-certs">CERTS</span>
+            <a
+              href={personalInfo.certificatesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="kh-pill kh-pill-certs kh-link-reset"
+              aria-label="Open certificates folder on Google Drive"
+            >
+              CERTS
+            </a>
             <span className="kh-pill kh-pill-awards">AWARDS</span>
           </div>
 
@@ -119,11 +127,17 @@ export default function KeyHighlightsCard() {
             <span className="kh-kpi-lbl">Projects</span>
             <small className="kh-kpi-sub">{featuredCount} Flagship</small>
           </div>
-          <div className="kh-kpi-item">
+          <a
+            href={personalInfo.certificatesUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="kh-kpi-item kh-kpi-link"
+            aria-label={`View ${certifications.length} certificates on Google Drive`}
+          >
             <span className="kh-kpi-val kh-val-certs">{certifications.length}</span>
             <span className="kh-kpi-lbl">Certificates</span>
             <small className="kh-kpi-sub">2025–2026</small>
-          </div>
+          </a>
           <div className="kh-kpi-item">
             <span className="kh-kpi-val kh-val-awards">{awards.length}</span>
             <span className="kh-kpi-lbl">Honors</span>
@@ -167,9 +181,15 @@ export default function KeyHighlightsCard() {
             </div>
             <div className="kh-chip-row">
               {sortedCerts.map((cert) => (
-                <span key={cert.name} className="kh-chip">
+                <a
+                  key={cert.name}
+                  href={personalInfo.certificatesUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="kh-chip kh-chip-link"
+                >
                   {shortCertName(cert.name)} ({cert.year})
-                </span>
+                </a>
               ))}
             </div>
           </div>
@@ -199,8 +219,13 @@ export default function KeyHighlightsCard() {
             <a href="#achievements" className="kh-quick-link primary">
               Awards ↗
             </a>
-            <a href="#certifications" className="kh-quick-link">
-              Certs
+            <a
+              href={personalInfo.certificatesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="kh-quick-link"
+            >
+              Certs ↗
             </a>
           </div>
         </div>
