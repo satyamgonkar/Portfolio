@@ -261,7 +261,7 @@ export const projects = [
     ],
     status: 'Completed',
     statusClass: 'status-done',
-    github: 'https://github.com/satyamgonkar/Portfolio',
+    github: 'https://github.com/satyamgonkar/Snake-Game-C',
     featured: false
   },
   {
