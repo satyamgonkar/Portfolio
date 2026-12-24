@@ -9,8 +9,6 @@ export const personalInfo = {
   degree: 'B.Tech in Computer Science & Engineering (Semester 5)',
   school: 'Govt. Excellence School Barghat',
   email: 'gonkarsatyam0@gmail.com',
-  phone: '+91 74405 06686',
-  rawPhone: '7440506686',
   linkedin: 'https://linkedin.com/in/satyamgonkar',
   github: 'https://github.com/satyamgonkar',
   availability: 'Open to Internships, Freelance Work & Collaborations'

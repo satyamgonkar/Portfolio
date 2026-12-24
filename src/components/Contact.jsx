@@ -10,7 +10,6 @@ export default function Contact({ openModal }) {
   })
 
   const [errors, setErrors] = useState({})
-  const [phoneRevealed, setPhoneRevealed] = useState(false)
   const [copyEmailStatus, setCopyEmailStatus] = useState('Copy')
   const [submitting, setSubmitting] = useState(false)
   const [sentSuccess, setSentSuccess] = useState(false)
@@ -37,6 +36,19 @@ export default function Contact({ openModal }) {
     }
     setErrors(errs)
     return Object.keys(errs).length === 0
+  }
+
+  const handleRequestPhone = () => {
+    if (openModal) {
+      openModal({
+        title: 'Request Phone Number',
+        body: 'For privacy, my phone number is not listed publicly. Please send me a message on LinkedIn to request it, and I will get back to you soon.',
+        cta: {
+          label: 'Request on LinkedIn ↗',
+          href: personalInfo.linkedin
+        }
+      })
+    }
   }
 
   const handleSubmit = (e) => {
@@ -107,15 +119,15 @@ export default function Contact({ openModal }) {
                 <div className="item-icon">📱</div>
                 <div className="item-body">
                   <span className="item-label">Phone</span>
-                  <span className={`item-value ${!phoneRevealed ? 'blurred-text' : ''}`}>
-                    {personalInfo.phone}
-                  </span>
+                  <span className="item-value">Available on request</span>
                 </div>
                 <button
+                  type="button"
                   className="copy-btn"
-                  onClick={() => setPhoneRevealed((prev) => !prev)}
+                  aria-label="Request phone number via LinkedIn"
+                  onClick={handleRequestPhone}
                 >
-                  {phoneRevealed ? '🙈 Hide' : '👁 Reveal'}
+                  👁 Request
                 </button>
               </div>
 

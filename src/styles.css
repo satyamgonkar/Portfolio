@@ -1503,12 +1503,6 @@ header.scrolled {
 .item-value {
   font-size: 0.92rem;
   font-weight: 600;
-
-}
-
-.blurred-text {
-  filter: blur(4px);
-  user-select: none;
 }
 
 .copy-btn {

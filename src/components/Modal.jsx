@@ -78,6 +78,16 @@ export default function Modal({ data, onClose }) {
             </div>
 
             <div className="modal-footer">
+              {data.cta && (
+                <a
+                  href={data.cta.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                >
+                  {data.cta.label}
+                </a>
+              )}
               {data.github && (
                 <a
                   href={data.github}
