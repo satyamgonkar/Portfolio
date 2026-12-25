@@ -5724,3 +5724,534 @@ header.scrolled {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ── UNIFIED VENOM KEY SYSTEM (Liquid Sheen, Idle Sweep & Radial Tap Ripple) ── */
+@keyframes venomPulse {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.68; }
+  100% { transform: translate(-50%, -50%) scale(3.6); opacity: 0; }
+}
+
+@keyframes venomIdleSheen {
+  0%, 66% { transform: translateX(-150%) skewX(-22deg); }
+  100% { transform: translateX(250%) skewX(-22deg); }
+}
+
+:root {
+  --venom-sheen: rgba(255, 255, 255, 0.28);
+  --venom-ring: rgba(139, 92, 246, 0.34);
+  --venom-ripple-core: rgba(76, 29, 149, 0.42);
+  --venom-ripple-edge: rgba(34, 211, 238, 0.30);
+}
+
+:root[data-theme="light"] {
+  --venom-sheen: rgba(109, 40, 217, 0.16);
+}
+
+/* Primary & filled buttons keep bright white specular sheen in both themes */
+.btn-primary,
+.filter-btn.active,
+.kh-quick-link.primary,
+.sentify-quick-link.primary,
+.sentify-cat-tab.active,
+.sentify-btn-primary,
+.snake-quick-link.primary,
+.snake-exp-tab.active,
+.snake-btn-primary,
+.ttt-quick-link.primary,
+.ttt-exp-tab.active,
+.ttt-btn-primary,
+.pf-quick-link.primary,
+.pf-exp-tab.active,
+.pf-btn-primary {
+  --venom-sheen: rgba(255, 255, 255, 0.30);
+}
+
+/* Per-showcase Venom accent palettes */
+.sentify-btn,
+.sentify-quick-link,
+.sentify-cat-tab,
+.sentify-modal-close,
+.btn-details-sentify {
+  --venom-ring: rgba(20, 160, 152, 0.32);
+  --venom-ripple-core: rgba(11, 34, 57, 0.44);
+  --venom-ripple-edge: rgba(20, 160, 152, 0.34);
+}
+
+.snake-btn,
+.snake-quick-link,
+.snake-exp-tab,
+.snake-modal-close,
+.btn-details-snake {
+  --venom-ring: rgba(16, 185, 129, 0.32);
+  --venom-ripple-core: rgba(6, 78, 59, 0.46);
+  --venom-ripple-edge: rgba(16, 185, 129, 0.34);
+}
+
+.ttt-btn,
+.ttt-quick-link,
+.ttt-exp-tab,
+.ttt-modal-close,
+.btn-details-ttt {
+  --venom-ring: rgba(56, 189, 248, 0.34);
+  --venom-ripple-core: rgba(30, 58, 138, 0.46);
+  --venom-ripple-edge: rgba(56, 189, 248, 0.34);
+}
+
+.pf-btn,
+.pf-quick-link,
+.pf-exp-tab,
+.pf-modal-close,
+.btn-details-pf {
+  --venom-ring: rgba(167, 139, 250, 0.34);
+  --venom-ripple-core: rgba(76, 29, 149, 0.46);
+  --venom-ripple-edge: rgba(244, 114, 182, 0.32);
+}
+
+/* Normal-flow interactive keys get position: relative so pseudo layers clip cleanly */
+.btn,
+.filter-btn,
+.copy-btn,
+.ibtn,
+.nav-external,
+.fab-top,
+.back-to-top-btn,
+.modal-close-btn,
+.faq-question-btn,
+.social-link,
+.btn-details,
+.kh-quick-link,
+.kh-details-link,
+.kh-chip-link,
+.kh-pill-certs,
+.sentify-quick-link,
+.sentify-cat-tab,
+.sentify-btn,
+.snake-quick-link,
+.snake-exp-tab,
+.snake-btn,
+.ttt-quick-link,
+.ttt-exp-tab,
+.ttt-btn,
+.pf-quick-link,
+.pf-exp-tab,
+.pf-btn {
+  position: relative;
+}
+
+/* Give bare text-link controls subtle pill padding so the sheen/ripple frame them cleanly */
+.btn-details,
+.kh-details-link {
+  padding: 5px 10px;
+  margin-left: -10px;
+  border-radius: 8px;
+}
+
+/* Shared Venom clipping, stacking & tactile transition (safe for position: absolute buttons too) */
+.btn,
+.filter-btn,
+.copy-btn,
+.ibtn,
+.nav-external,
+.fab-top,
+.back-to-top-btn,
+.modal-close-btn,
+.faq-question-btn,
+.social-link,
+.btn-details,
+.kh-quick-link,
+.kh-details-link,
+.kh-chip-link,
+.kh-pill-certs,
+.sentify-quick-link,
+.sentify-cat-tab,
+.sentify-btn,
+.sentify-modal-close,
+.snake-quick-link,
+.snake-exp-tab,
+.snake-btn,
+.snake-modal-close,
+.ttt-quick-link,
+.ttt-exp-tab,
+.ttt-btn,
+.ttt-modal-close,
+.pf-quick-link,
+.pf-exp-tab,
+.pf-btn,
+.pf-modal-close {
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    background 0.22s ease,
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.18s ease;
+}
+
+/* Diagonal glossy sheen sweep (::before) */
+.btn::before,
+.filter-btn::before,
+.copy-btn::before,
+.ibtn::before,
+.nav-external::before,
+.fab-top::before,
+.back-to-top-btn::before,
+.modal-close-btn::before,
+.faq-question-btn::before,
+.social-link::before,
+.btn-details::before,
+.kh-quick-link::before,
+.kh-details-link::before,
+.kh-chip-link::before,
+.kh-pill-certs::before,
+.sentify-quick-link::before,
+.sentify-cat-tab::before,
+.sentify-btn::before,
+.sentify-modal-close::before,
+.snake-quick-link::before,
+.snake-exp-tab::before,
+.snake-btn::before,
+.snake-modal-close::before,
+.ttt-quick-link::before,
+.ttt-exp-tab::before,
+.ttt-btn::before,
+.ttt-modal-close::before,
+.pf-quick-link::before,
+.pf-exp-tab::before,
+.pf-btn::before,
+.pf-modal-close::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--venom-sheen) 50%,
+    transparent 100%
+  );
+  transform: translateX(-150%) skewX(-22deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Radial Venom ink-ripple pulse (::after) */
+.btn::after,
+.filter-btn::after,
+.copy-btn::after,
+.ibtn::after,
+.nav-external::after,
+.fab-top::after,
+.back-to-top-btn::after,
+.modal-close-btn::after,
+.faq-question-btn::after,
+.social-link::after,
+.btn-details::after,
+.kh-quick-link::after,
+.kh-details-link::after,
+.kh-chip-link::after,
+.kh-pill-certs::after,
+.sentify-quick-link::after,
+.sentify-cat-tab::after,
+.sentify-btn::after,
+.sentify-modal-close::after,
+.snake-quick-link::after,
+.snake-exp-tab::after,
+.snake-btn::after,
+.snake-modal-close::after,
+.ttt-quick-link::after,
+.ttt-exp-tab::after,
+.ttt-btn::after,
+.ttt-modal-close::after,
+.pf-quick-link::after,
+.pf-exp-tab::after,
+.pf-btn::after,
+.pf-modal-close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--venom-ripple-core) 0%,
+    var(--venom-ripple-edge) 55%,
+    transparent 72%
+  );
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Hover sheen sweep */
+.btn:hover::before,
+.filter-btn:hover::before,
+.copy-btn:hover::before,
+.ibtn:hover::before,
+.nav-external:hover::before,
+.fab-top:hover::before,
+.back-to-top-btn:hover::before,
+.modal-close-btn:hover::before,
+.faq-question-btn:hover::before,
+.social-link:hover::before,
+.btn-details:hover::before,
+.kh-quick-link:hover::before,
+.kh-details-link:hover::before,
+.kh-chip-link:hover::before,
+.kh-pill-certs:hover::before,
+.sentify-quick-link:hover::before,
+.sentify-cat-tab:hover::before,
+.sentify-btn:hover::before,
+.sentify-modal-close:hover::before,
+.snake-quick-link:hover::before,
+.snake-exp-tab:hover::before,
+.snake-btn:hover::before,
+.snake-modal-close:hover::before,
+.ttt-quick-link:hover::before,
+.ttt-exp-tab:hover::before,
+.ttt-btn:hover::before,
+.ttt-modal-close:hover::before,
+.pf-quick-link:hover::before,
+.pf-exp-tab:hover::before,
+.pf-btn:hover::before,
+.pf-modal-close:hover::before {
+  transform: translateX(250%) skewX(-22deg);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tactile press-scale & glowing aura ring */
+.btn:active,
+.filter-btn:active,
+.copy-btn:active,
+.ibtn:active,
+.nav-external:active,
+.fab-top:active,
+.back-to-top-btn:active,
+.modal-close-btn:active,
+.faq-question-btn:active,
+.social-link:active,
+.btn-details:active,
+.kh-quick-link:active,
+.kh-details-link:active,
+.kh-chip-link:active,
+.kh-pill-certs:active,
+.sentify-quick-link:active,
+.sentify-cat-tab:active,
+.sentify-btn:active,
+.sentify-modal-close:active,
+.snake-quick-link:active,
+.snake-exp-tab:active,
+.snake-btn:active,
+.snake-modal-close:active,
+.ttt-quick-link:active,
+.ttt-exp-tab:active,
+.ttt-btn:active,
+.ttt-modal-close:active,
+.pf-quick-link:active,
+.pf-exp-tab:active,
+.pf-btn:active,
+.pf-modal-close:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 0 6px var(--venom-ring), 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+/* Trigger radial Venom ripple on press or keyboard focus */
+.btn:active::after,
+.btn:focus-visible::after,
+.filter-btn:active::after,
+.filter-btn:focus-visible::after,
+.copy-btn:active::after,
+.copy-btn:focus-visible::after,
+.ibtn:active::after,
+.ibtn:focus-visible::after,
+.nav-external:active::after,
+.nav-external:focus-visible::after,
+.fab-top:active::after,
+.fab-top:focus-visible::after,
+.back-to-top-btn:active::after,
+.back-to-top-btn:focus-visible::after,
+.modal-close-btn:active::after,
+.modal-close-btn:focus-visible::after,
+.faq-question-btn:active::after,
+.faq-question-btn:focus-visible::after,
+.social-link:active::after,
+.social-link:focus-visible::after,
+.btn-details:active::after,
+.btn-details:focus-visible::after,
+.kh-quick-link:active::after,
+.kh-quick-link:focus-visible::after,
+.kh-details-link:active::after,
+.kh-details-link:focus-visible::after,
+.kh-chip-link:active::after,
+.kh-chip-link:focus-visible::after,
+.kh-pill-certs:active::after,
+.kh-pill-certs:focus-visible::after,
+.sentify-quick-link:active::after,
+.sentify-quick-link:focus-visible::after,
+.sentify-cat-tab:active::after,
+.sentify-cat-tab:focus-visible::after,
+.sentify-btn:active::after,
+.sentify-btn:focus-visible::after,
+.sentify-modal-close:active::after,
+.sentify-modal-close:focus-visible::after,
+.snake-quick-link:active::after,
+.snake-quick-link:focus-visible::after,
+.snake-exp-tab:active::after,
+.snake-exp-tab:focus-visible::after,
+.snake-btn:active::after,
+.snake-btn:focus-visible::after,
+.snake-modal-close:active::after,
+.snake-modal-close:focus-visible::after,
+.ttt-quick-link:active::after,
+.ttt-exp-tab:active::after,
+.ttt-btn:active::after,
+.ttt-modal-close:active::after,
+.ttt-quick-link:focus-visible::after,
+.ttt-exp-tab:focus-visible::after,
+.ttt-btn:focus-visible::after,
+.ttt-modal-close:focus-visible::after,
+.pf-quick-link:active::after,
+.pf-quick-link:focus-visible::after,
+.pf-exp-tab:active::after,
+.pf-exp-tab:focus-visible::after,
+.pf-btn:active::after,
+.pf-btn:focus-visible::after,
+.pf-modal-close:active::after,
+.pf-modal-close:focus-visible::after {
+  animation: venomPulse 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Periodic idle liquid-sheen sweep on all primary CTAs */
+.btn-primary::before,
+.kh-quick-link.primary::before,
+.sentify-quick-link.primary::before,
+.sentify-btn-primary::before,
+.snake-quick-link.primary::before,
+.snake-btn-primary::before,
+.ttt-quick-link.primary::before,
+.ttt-btn-primary::before,
+.pf-quick-link.primary::before,
+.pf-btn-primary::before {
+  animation: venomIdleSheen 3.9s ease-in-out infinite;
+}
+
+.btn-primary:hover::before,
+.kh-quick-link.primary:hover::before,
+.sentify-quick-link.primary:hover::before,
+.sentify-btn-primary:hover::before,
+.snake-quick-link.primary:hover::before,
+.snake-btn-primary:hover::before,
+.ttt-quick-link.primary:hover::before,
+.ttt-btn-primary:hover::before,
+.pf-quick-link.primary:hover::before,
+.pf-btn-primary:hover::before {
+  animation: none;
+}
+
+/* Full reduced-motion safety */
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .filter-btn,
+  .copy-btn,
+  .ibtn,
+  .nav-external,
+  .fab-top,
+  .back-to-top-btn,
+  .modal-close-btn,
+  .faq-question-btn,
+  .social-link,
+  .btn-details,
+  .kh-quick-link,
+  .kh-details-link,
+  .kh-chip-link,
+  .kh-pill-certs,
+  .sentify-quick-link,
+  .sentify-cat-tab,
+  .sentify-btn,
+  .sentify-modal-close,
+  .snake-quick-link,
+  .snake-exp-tab,
+  .snake-btn,
+  .snake-modal-close,
+  .ttt-quick-link,
+  .ttt-exp-tab,
+  .ttt-btn,
+  .ttt-modal-close,
+  .pf-quick-link,
+  .pf-exp-tab,
+  .pf-btn,
+  .pf-modal-close,
+  .btn::before,
+  .btn::after,
+  .filter-btn::before,
+  .filter-btn::after,
+  .copy-btn::before,
+  .copy-btn::after,
+  .ibtn::before,
+  .ibtn::after,
+  .nav-external::before,
+  .nav-external::after,
+  .fab-top::before,
+  .fab-top::after,
+  .back-to-top-btn::before,
+  .back-to-top-btn::after,
+  .modal-close-btn::before,
+  .modal-close-btn::after,
+  .faq-question-btn::before,
+  .faq-question-btn::after,
+  .social-link::before,
+  .social-link::after,
+  .btn-details::before,
+  .btn-details::after,
+  .kh-quick-link::before,
+  .kh-quick-link::after,
+  .kh-details-link::before,
+  .kh-details-link::after,
+  .kh-chip-link::before,
+  .kh-chip-link::after,
+  .kh-pill-certs::before,
+  .kh-pill-certs::after,
+  .sentify-quick-link::before,
+  .sentify-quick-link::after,
+  .sentify-cat-tab::before,
+  .sentify-cat-tab::after,
+  .sentify-btn::before,
+  .sentify-btn::after,
+  .sentify-modal-close::before,
+  .sentify-modal-close::after,
+  .snake-quick-link::before,
+  .snake-quick-link::after,
+  .snake-exp-tab::before,
+  .snake-exp-tab::after,
+  .snake-btn::before,
+  .snake-btn::after,
+  .snake-modal-close::before,
+  .snake-modal-close::after,
+  .ttt-quick-link::before,
+  .ttt-quick-link::after,
+  .ttt-exp-tab::before,
+  .ttt-exp-tab::after,
+  .ttt-btn::before,
+  .ttt-btn::after,
+  .ttt-modal-close::before,
+  .ttt-modal-close::after,
+  .pf-quick-link::before,
+  .pf-quick-link::after,
+  .pf-exp-tab::before,
+  .pf-exp-tab::after,
+  .pf-btn::before,
+  .pf-btn::after,
+  .pf-modal-close::before,
+  .pf-modal-close::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
