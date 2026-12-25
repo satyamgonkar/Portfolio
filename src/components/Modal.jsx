@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { SentifyModalContent } from './SentifyShowcase'
 import { SnakeModalContent } from './SnakeShowcase'
 import { TicTacToeModalContent } from './TicTacToeShowcase'
+import { PortfolioModalContent } from './PortfolioShowcase'
 
 export default function Modal({ data, onClose }) {
   useEffect(() => {
@@ -23,12 +24,21 @@ export default function Modal({ data, onClose }) {
   const isSentify = data.customView === 'sentify'
   const isSnake = data.customView === 'snake'
   const isTicTacToe = data.customView === 'tictactoe'
+  const isPortfolio = data.customView === 'portfolio'
 
   return (
     <div className="modal-backdrop" onClick={onClose} role="presentation">
       <div
         className={`modal-content-box ${
-          isSentify ? 'modal-sentify' : isSnake ? 'modal-snake' : isTicTacToe ? 'modal-ttt' : ''
+          isSentify
+            ? 'modal-sentify'
+            : isSnake
+            ? 'modal-snake'
+            : isTicTacToe
+            ? 'modal-ttt'
+            : isPortfolio
+            ? 'modal-pf'
+            : ''
         }`}
         onClick={(e) => e.stopPropagation()}
         role="dialog"
@@ -41,6 +51,8 @@ export default function Modal({ data, onClose }) {
           <SnakeModalContent data={data} onClose={onClose} />
         ) : isTicTacToe ? (
           <TicTacToeModalContent data={data} onClose={onClose} />
+        ) : isPortfolio ? (
+          <PortfolioModalContent data={data} onClose={onClose} />
         ) : (
           <>
             <div className="modal-header">

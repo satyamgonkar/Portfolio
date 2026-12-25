@@ -490,23 +490,115 @@ export const projects = [
   {
     id: 'multi-portfolio',
     name: 'Responsive Personal Portfolio',
-    year: '2025',
+    subtitle: 'Single-Page React & Vite Portfolio with Interactive Case Studies',
+    year: '2025 – 2026',
+    version: 'React 18',
     category: 'web',
-    badge: 'Web Architecture',
+    badge: 'React + Vite • SPA',
     icon: '🌐',
-    tags: ['HTML5', 'CSS3', 'JavaScript', 'Canvas', 'EmailJS'],
-    summary: 'Multi-page static portfolio with dark particle theme, custom cursor, and EmailJS form handling.',
-    description: 'The previous static multi-page website built with raw HTML, CSS, JavaScript, particle canvas, and EmailJS integration, showcasing portfolio projects, experience, and contact forms.',
+    customView: 'portfolio',
+    tags: ['React 18', 'Vite 5', 'JavaScript', 'CSS3', 'Canvas API', 'Dark/Light Theme', 'GitHub Pages', 'Netlify'],
+    summary: 'Personal engineering portfolio upgraded from static HTML/CSS/JS into a React 18 + Vite 5 SPA featuring a particle constellation hero, theme tokens, live project filters, and custom case-study modals.',
+    description: 'Originally built as a static multi-page HTML/CSS/JS site, this portfolio was upgraded into a fast, zero-bloat React 18 + Vite 5 single-page application deployed to GitHub Pages (with Netlify config included). Powered by centralized content data, custom theme and scroll hooks, a mouse-reactive HTML5 constellation canvas (up to 90 particles), searchable project filters, dedicated case-study modals for flagship builds, and a validated contact workflow.',
     highlights: [
-      'Particle network canvas animation on hero section',
-      'Custom mouse cursor tracking follower',
-      'EmailJS integration for direct browser-to-inbox messaging',
-      'Full cross-device responsiveness'
+      'Upgraded from static multi-page HTML/CSS/JS to modular React 18 + Vite 5 architecture (19 components, 2 custom hooks)',
+      'Mouse-reactive HTML5 ParticleCanvas constellation in the hero (up to 90 nodes linked within 100px)',
+      'Persistent dark/light theme system via CSS custom properties (useTheme + src/lib/storage.js)',
+      'Passive scroll progress bar, sticky header transitions, and back-to-top controls (useScroll)',
+      'Live category filtering + keyword search across 9 projects with custom case-study modals',
+      'Validated contact form with pre-filled mailto launch, clipboard copy, and privacy-safe LinkedIn phone request modal',
+      'Accessible skip-to-content link, reduced-motion media rules, print stylesheet, and injected Vite build date'
     ],
-    status: 'Completed',
-    statusClass: 'status-done',
+    status: 'Live',
+    statusClass: 'status-live',
     github: 'https://github.com/satyamgonkar/Portfolio',
-    featured: false
+    liveUrl: 'https://satyamgonkar.github.io/Portfolio/',
+    featured: false,
+    caseStudy: {
+      quickStats: [
+        { value: '8', label: 'Page Sections' },
+        { value: '9', label: 'Project Entries' },
+        { value: '19', label: 'React Components' },
+        { value: '2', label: 'Custom Hooks' }
+      ],
+      pillars: [
+        {
+          key: 'motion',
+          label: 'MOTION',
+          criteria: 'ParticleCanvas + Typewriter',
+          meaning: 'Renders up to 90 mouse-reactive violet particles linked within 100px alongside smooth scroll tracking.'
+        },
+        {
+          key: 'showcases',
+          label: 'SHOWCASES',
+          criteria: 'Custom Modal Views',
+          meaning: 'Dedicated interactive case-study modals for Sentify, Snake in C, Tic Tac Toe & this Portfolio.'
+        },
+        {
+          key: 'delivery',
+          label: 'DELIVERY',
+          criteria: 'Zero UI Framework Bloat',
+          meaning: 'Pure CSS3 tokens, print styles, Escape-key modal handling, and a lightweight Vite static dist/ bundle.'
+        }
+      ],
+      pipelineSteps: [
+        { step: '01', title: 'Content Schema', desc: 'src/data/content.js centralizes projects, skills, timeline, FAQ, and profile links.' },
+        { step: '02', title: 'Theme & Scroll', desc: 'useTheme() persists data-theme; useScroll() updates the progress bar & sticky nav.' },
+        { step: '03', title: 'Filter & Search', desc: 'Projects.jsx filters 9 entries across 5 categories with instant keyword matching.' },
+        { step: '04', title: 'Showcase Modals', desc: 'Modal.jsx routes customView cards to rich tabbed case studies with scroll lock.' },
+        { step: '05', title: 'Contact Privacy', desc: 'Validates form input for mailto launch and moves phone requests behind LinkedIn.' },
+        { step: '06', title: 'Vite Build', desc: 'Injects __BUILD_DATE__ and bundles dist/ for GitHub Pages and Netlify hosting.' }
+      ],
+      explorerTabs: [
+        {
+          id: 'features',
+          label: 'Key Features',
+          items: [
+            { title: 'ParticleCanvas', desc: 'Up to 90 mouse-reactive nodes connected with violet lines (<100px)' },
+            { title: 'useTheme', desc: 'Switches dark/light data-theme attribute and persists via storage.js' },
+            { title: 'useScroll', desc: 'Passive scroll listener driving progress bar, sticky nav & back-to-top' },
+            { title: 'Projects Filter', desc: '5 category tabs + live search bar across names, summaries & tags' },
+            { title: 'Modal Dialogs', desc: 'ARIA dialog role, Escape close, body scroll lock & custom showcase views' },
+            { title: 'Contact Privacy', desc: 'Clipboard email copy, mailto form, and LinkedIn phone request modal' }
+          ]
+        },
+        {
+          id: 'dev',
+          label: 'Local Dev',
+          code: 'git clone https://github.com/satyamgonkar/Portfolio.git\ncd Portfolio\nnpm install\nnpm run dev   # http://localhost:5173'
+        },
+        {
+          id: 'deploy',
+          label: 'Build & Deploy',
+          code: 'npm run build     # outputs static bundle to dist/\nnpm run preview   # preview production build locally\n\n# Deployed via GitHub Pages; netlify.toml included'
+        },
+        {
+          id: 'hooks',
+          label: 'Hooks & Config',
+          items: [
+            { title: 'src/hooks/useTheme.js', desc: 'Reads/writes saved theme and syncs documentElement.dataset.theme' },
+            { title: 'src/hooks/useScroll.js', desc: 'Tracks scrollY and scroll percentage for UI chrome' },
+            { title: 'src/lib/storage.js', desc: 'Safe localStorage wrapper for persisted UI preferences' },
+            { title: 'vite.config.js', desc: 'Enables React plugin and injects __BUILD_DATE__ into Footer' }
+          ]
+        }
+      ],
+      modules: [
+        { path: 'src/App.jsx', desc: 'Root layout connecting hooks, 8 sections, floating UI & modal state' },
+        { path: 'src/data/content.js', desc: 'Single source of truth for projects, skills, experience, timeline & FAQ' },
+        { path: 'src/styles.css', desc: 'Theme tokens, responsive grids, showcase styling & print stylesheet' },
+        { path: 'src/components/', desc: '19 components including Hero, KeyHighlights, Projects & 4 Showcases' },
+        { path: 'src/hooks/', desc: 'useTheme.js and useScroll.js for persisted theme & scroll progress' },
+        { path: 'src/lib/', desc: 'Storage helper and link utilities' },
+        { path: 'vite.config.js', desc: 'Vite 5 config with @vitejs/plugin-react and build date define' },
+        { path: 'netlify.toml', desc: 'Netlify build command (npm run build) and dist/ publish config' }
+      ],
+      limitations: [
+        'Content is maintained in src/data/content.js rather than a headless CMS or database.',
+        'Contact form opens a pre-filled mailto: client (no server backend or EmailJS in the React build).',
+        'All styles live in one centralized stylesheet (src/styles.css) rather than scoped CSS modules.'
+      ]
+    }
   }
 ]
 

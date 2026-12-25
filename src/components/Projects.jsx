@@ -3,6 +3,7 @@ import { projects } from '../data/content'
 import { SentifyCardBanner } from './SentifyShowcase'
 import { SnakeCardBanner } from './SnakeShowcase'
 import { TicTacToeCardBanner } from './TicTacToeShowcase'
+import { PortfolioCardBanner } from './PortfolioShowcase'
 
 export default function Projects({ openModal }) {
   const [searchTerm, setSearchTerm] = useState('')
@@ -95,8 +96,17 @@ export default function Projects({ openModal }) {
               const isSentify = project.customView === 'sentify'
               const isSnake = project.customView === 'snake'
               const isTicTacToe = project.customView === 'tictactoe'
-              const isShowcase = isSentify || isSnake || isTicTacToe
-              const showcaseClass = isSentify ? 'sentify' : isSnake ? 'snake' : isTicTacToe ? 'ttt' : ''
+              const isPortfolio = project.customView === 'portfolio'
+              const isShowcase = isSentify || isSnake || isTicTacToe || isPortfolio
+              const showcaseClass = isSentify
+                ? 'sentify'
+                : isSnake
+                ? 'snake'
+                : isTicTacToe
+                ? 'ttt'
+                : isPortfolio
+                ? 'pf'
+                : ''
               const tagLimit = isSentify ? 7 : 6
 
               return (
@@ -110,6 +120,8 @@ export default function Projects({ openModal }) {
                     <SnakeCardBanner project={project} />
                   ) : isTicTacToe ? (
                     <TicTacToeCardBanner project={project} />
+                  ) : isPortfolio ? (
+                    <PortfolioCardBanner project={project} />
                   ) : (
                     <div className="project-banner">
                       <div className="proj-icon">{project.icon}</div>
@@ -143,7 +155,13 @@ export default function Projects({ openModal }) {
                       {isShowcase && project.tags.length > tagLimit && (
                         <span
                           className={`tech-tag tech-tag-more ${
-                            isSnake ? 'tech-tag-more-snake' : isTicTacToe ? 'tech-tag-more-ttt' : ''
+                            isSnake
+                              ? 'tech-tag-more-snake'
+                              : isTicTacToe
+                              ? 'tech-tag-more-ttt'
+                              : isPortfolio
+                              ? 'tech-tag-more-pf'
+                              : ''
                           }`}
                         >
                           +{project.tags.length - tagLimit} more
@@ -258,6 +276,31 @@ export default function Projects({ openModal }) {
                               className="ttt-quick-link"
                             >
                               Build
+                            </a>
+                          )}
+                        </div>
+                      )}
+
+                      {isPortfolio && (
+                        <div className="pf-card-links">
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="pf-quick-link primary"
+                            >
+                              Live ↗
+                            </a>
+                          )}
+                          {project.github && (
+                            <a
+                              href={project.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="pf-quick-link"
+                            >
+                              GitHub
                             </a>
                           )}
                         </div>
