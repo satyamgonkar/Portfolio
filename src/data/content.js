@@ -375,7 +375,7 @@ export const projects = [
     ],
     status: 'Completed',
     statusClass: 'status-done',
-    github: 'https://github.com/satyamgonkar/Portfolio',
+    github: 'https://github.com/satyamgonkar/Tic-Tac-Toe-CPP',
     featured: false
   },
   {
