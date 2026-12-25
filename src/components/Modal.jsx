@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { SentifyModalContent } from './SentifyShowcase'
 import { SnakeModalContent } from './SnakeShowcase'
+import { TicTacToeModalContent } from './TicTacToeShowcase'
 
 export default function Modal({ data, onClose }) {
   useEffect(() => {
@@ -21,11 +22,14 @@ export default function Modal({ data, onClose }) {
 
   const isSentify = data.customView === 'sentify'
   const isSnake = data.customView === 'snake'
+  const isTicTacToe = data.customView === 'tictactoe'
 
   return (
     <div className="modal-backdrop" onClick={onClose} role="presentation">
       <div
-        className={`modal-content-box ${isSentify ? 'modal-sentify' : isSnake ? 'modal-snake' : ''}`}
+        className={`modal-content-box ${
+          isSentify ? 'modal-sentify' : isSnake ? 'modal-snake' : isTicTacToe ? 'modal-ttt' : ''
+        }`}
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -35,6 +39,8 @@ export default function Modal({ data, onClose }) {
           <SentifyModalContent data={data} onClose={onClose} />
         ) : isSnake ? (
           <SnakeModalContent data={data} onClose={onClose} />
+        ) : isTicTacToe ? (
+          <TicTacToeModalContent data={data} onClose={onClose} />
         ) : (
           <>
             <div className="modal-header">

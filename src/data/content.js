@@ -360,23 +360,112 @@ export const projects = [
   {
     id: 'tictactoe',
     name: 'Tic Tac Toe in C++',
-    year: '2024',
+    subtitle: 'Two-Player Console Game with OOP Class & Multi-Round Scoreboard',
+    year: '2024 – 2026',
+    version: 'C++14',
     category: 'cpp',
-    badge: 'Logic Game',
+    badge: 'OOP Game • C++14',
     icon: '⭕',
-    tags: ['C++', 'OOP', 'Logic', 'Games'],
-    summary: 'Two-player local multiplayer Tic Tac Toe with automatic win condition and draw detection logic.',
-    description: 'A modular C++ implementation of Tic Tac Toe. Players alternate turns on an interactive grid, with algorithmically checked win patterns (rows, columns, diagonals) and tie detection.',
+    customView: 'tictactoe',
+    tags: ['C++14', 'OOP', 'CLI', 'Algorithms', 'Input Validation', '2-Player Local', 'Scoreboard', 'Zero Libs'],
+    summary: 'Beginner-friendly two-player Tic Tac Toe in single-file C++14 with OOP class design, 8-line win/draw detection, trimmed input validation, alternating starters, and a session scoreboard.',
+    description: 'A clean, single-file C++14 implementation of classic two-player Tic Tac Toe (main.cpp, 264 lines) with zero external libraries. Encapsulates the 3×3 char board, turn tracking, and win/draw counters inside a readable TicTacToe class, paired with whitespace-trimmed getline input validation, clean quit/EOF handling, alternating starting players across rounds, and compilation under strict -Wall -Wextra -Werror flags.',
     highlights: [
-      'Clean Object-Oriented Programming (OOP) class structure',
-      'Pattern checking algorithm for 8 possible winning lines',
-      'Multi-round session support without restarting application',
-      'Sanitized user input validation preventing illegal moves'
+      'Readable single-file OOP TicTacToe class encapsulating board[3][3], active turn, and scoreboard counters',
+      'Checks all 8 winning lines (3 rows, 3 columns, 2 diagonals) plus full-board draw detection',
+      'Whitespace-trimmed getline input parsing rejecting out-of-range, non-numeric, or occupied cells',
+      'Clean quit (q/Q) and EOF handling without stuck loops or undefined input stream states',
+      'Multi-round replay loop with alternating starting players (X → O → X) and live X / O / Draws scoreboard',
+      'Zero external dependencies — compiles cleanly under g++ -Wall -Wextra -Werror -std=c++14'
     ],
-    status: 'Completed',
+    status: '2-Player',
     statusClass: 'status-done',
     github: 'https://github.com/satyamgonkar/Tic-Tac-Toe-CPP',
-    featured: false
+    readmeUrl: 'https://github.com/satyamgonkar/Tic-Tac-Toe-CPP#build--run',
+    featured: false,
+    caseStudy: {
+      quickStats: [
+        { value: '3 × 3', label: 'Game Board (9 Cells)' },
+        { value: '8 Lines', label: 'Rows, Cols & Diagonals' },
+        { value: '264 LOC', label: 'Single-File main.cpp' },
+        { value: '0', label: 'External Libraries' }
+      ],
+      mechanics: [
+        {
+          key: 'movement',
+          label: 'INPUT',
+          criteria: '1–9 Mapped & Trimmed',
+          meaning: 'Reads a full line via getline, trims spaces/tabs/CR, and rejects taken or invalid entries.'
+        },
+        {
+          key: 'detection',
+          label: 'DETECTION',
+          criteria: '8 Winning Lines & Draws',
+          meaning: 'Scans 3 rows, 3 columns, and 2 diagonals after every move, then checks full-board ties.'
+        },
+        {
+          key: 'scoreboard',
+          label: 'REPLAY',
+          criteria: 'X / O / Draws Counter',
+          meaning: 'Tracks session wins and draws while alternating which player starts each new round.'
+        }
+      ],
+      loopSteps: [
+        { step: '01', title: 'Init & Round', desc: 'Initializes TicTacToe counters, fills board[3][3] with 1–9, and announces starter.' },
+        { step: '02', title: 'Render Board', desc: 'Prints the numbered 3×3 grid with dividers so available moves stay obvious.' },
+        { step: '03', title: 'Read Input', desc: 'readMove() trims input and handles 1–9 moves, q/Q quit, or EOF cleanly.' },
+        { step: '04', title: 'Validate Move', desc: 'makeMove() converts 1–9 to (row, col) and rejects already-occupied cells.' },
+        { step: '05', title: 'Check Result', desc: 'checkWinner() scans all 8 lines; isBoardFull() detects a draw round.' },
+        { step: '06', title: 'Score & Replay', desc: 'Updates scoreboard, prompts y/n, and alternates starting player for next round.' }
+      ],
+      explorerTabs: [
+        {
+          id: 'controls',
+          label: 'Controls',
+          items: [
+            { title: '1 – 9', desc: 'Place X or O in the numbered cell' },
+            { title: 'q / Q', desc: 'Quit game cleanly (prints scoreboard after Round 1)' },
+            { title: 'y / yes', desc: 'Start next round with alternating starter' },
+            { title: 'n / no', desc: 'Exit after showing session scoreboard' },
+            { title: 'EOF', desc: 'Handled safely to exit without infinite prompts' },
+            { title: 'Trim Guard', desc: 'Strips leading/trailing spaces, tabs & carriage returns' }
+          ]
+        },
+        {
+          id: 'windows',
+          label: 'Windows (MinGW)',
+          code: 'g++ -Wall -Wextra -Werror -std=c++14 main.cpp -o tictactoe.exe\n.\\tictactoe.exe'
+        },
+        {
+          id: 'posix',
+          label: 'Linux / macOS',
+          code: 'g++ -Wall -Wextra -Werror -std=c++14 main.cpp -o tictactoe\n./tictactoe'
+        },
+        {
+          id: 'api',
+          label: 'OOP Class API',
+          items: [
+            { title: 'resetBoard(char)', desc: 'Refills 3×3 grid with 1–9 and sets starting player' },
+            { title: 'displayBoard()', desc: 'Prints the current 3×3 grid layout to stdout' },
+            { title: 'makeMove(int)', desc: 'Maps 1–9 to (row, col) and blocks occupied cells' },
+            { title: 'checkWinner()', desc: 'Checks 3 rows, 3 columns, and 2 diagonals for X or O' },
+            { title: 'isBoardFull()', desc: 'Returns true when no numbered open cells remain' },
+            { title: 'displayScoreboard()', desc: 'Prints session totals for X wins, O wins, and draws' }
+          ]
+        }
+      ],
+      modules: [
+        { path: 'main.cpp', desc: 'Complete TicTacToe class, input helpers (trim/readMove/askPlayAgain) & loop' },
+        { path: 'README.md', desc: 'Features list, controls table, and Windows / Linux / macOS build guide' },
+        { path: '.gitignore', desc: 'Ignores compiled binaries (*.exe, *.out, *.o, tictactoe, build/) & IDE files' },
+        { path: 'g++ -std=c++14', desc: 'Single-command build using only <iostream> and <string> under -Werror' }
+      ],
+      limitations: [
+        'Local two-player CLI only — no single-player AI (minimax) opponent yet.',
+        'Plain-text console rendering without ANSI colors or highlighted win lines.',
+        'Scoreboard persists in memory for the current session only.'
+      ]
+    }
   },
   {
     id: 'number-guess',

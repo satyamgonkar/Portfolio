@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { projects } from '../data/content'
 import { SentifyCardBanner } from './SentifyShowcase'
 import { SnakeCardBanner } from './SnakeShowcase'
+import { TicTacToeCardBanner } from './TicTacToeShowcase'
 
 export default function Projects({ openModal }) {
   const [searchTerm, setSearchTerm] = useState('')
@@ -93,8 +94,9 @@ export default function Projects({ openModal }) {
             filteredProjects.map((project) => {
               const isSentify = project.customView === 'sentify'
               const isSnake = project.customView === 'snake'
-              const isShowcase = isSentify || isSnake
-              const showcaseClass = isSentify ? 'sentify' : isSnake ? 'snake' : ''
+              const isTicTacToe = project.customView === 'tictactoe'
+              const isShowcase = isSentify || isSnake || isTicTacToe
+              const showcaseClass = isSentify ? 'sentify' : isSnake ? 'snake' : isTicTacToe ? 'ttt' : ''
               const tagLimit = isSentify ? 7 : 6
 
               return (
@@ -106,6 +108,8 @@ export default function Projects({ openModal }) {
                     <SentifyCardBanner project={project} />
                   ) : isSnake ? (
                     <SnakeCardBanner project={project} />
+                  ) : isTicTacToe ? (
+                    <TicTacToeCardBanner project={project} />
                   ) : (
                     <div className="project-banner">
                       <div className="proj-icon">{project.icon}</div>
@@ -137,7 +141,11 @@ export default function Projects({ openModal }) {
                         </span>
                       ))}
                       {isShowcase && project.tags.length > tagLimit && (
-                        <span className={`tech-tag tech-tag-more ${isSnake ? 'tech-tag-more-snake' : ''}`}>
+                        <span
+                          className={`tech-tag tech-tag-more ${
+                            isSnake ? 'tech-tag-more-snake' : isTicTacToe ? 'tech-tag-more-ttt' : ''
+                          }`}
+                        >
                           +{project.tags.length - tagLimit} more
                         </span>
                       )}
@@ -223,6 +231,31 @@ export default function Projects({ openModal }) {
                               target="_blank"
                               rel="noopener noreferrer"
                               className="snake-quick-link"
+                            >
+                              Build
+                            </a>
+                          )}
+                        </div>
+                      )}
+
+                      {isTicTacToe && (
+                        <div className="ttt-card-links">
+                          {project.github && (
+                            <a
+                              href={project.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="ttt-quick-link primary"
+                            >
+                              GitHub ↗
+                            </a>
+                          )}
+                          {project.readmeUrl && (
+                            <a
+                              href={project.readmeUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="ttt-quick-link"
                             >
                               Build
                             </a>
