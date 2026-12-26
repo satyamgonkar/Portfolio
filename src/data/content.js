@@ -36,7 +36,7 @@ export const projects = [
     id: 'sentify',
     name: 'Sentify',
     subtitle: 'E-Commerce Product Sentiment & Rating Analyzer',
-    year: '2025 – 2026',
+    year: '5th Sem • 2026',
     version: 'v1.0.5',
     apkVersion: 'v1.0.4',
     category: 'ds',
@@ -161,7 +161,7 @@ export const projects = [
   {
     id: 'musafirhub',
     name: 'MusafirHub',
-    year: '2025',
+    year: '5th Sem • 2026',
     category: 'ds',
     badge: 'Major Project',
     icon: '✈️',
@@ -183,7 +183,7 @@ export const projects = [
     id: 'agriconnect',
     name: 'AgriConnect',
     subtitle: 'Direct Farm-to-Market Platform with 3-Tier Bilingual Voice AI',
-    year: '2025 – Present',
+    year: '5th Sem • Present',
     version: 'Next.js 14',
     category: 'web',
     badge: 'Full-Stack Marketplace',
@@ -317,7 +317,7 @@ export const projects = [
     id: 'civil-builder',
     name: 'Civil Builder Landing Page',
     subtitle: 'Lotus Builders & Developers — Dombivli-Kalyan Real Estate Site',
-    year: '2025',
+    year: '4th Sem',
     version: 'Freelance',
     category: 'freelance',
     badge: 'Paid Freelance Client',
@@ -547,7 +547,7 @@ export const projects = [
     id: 'snake-game',
     name: 'Snake Game in C',
     subtitle: 'Terminal Arcade Engine with Linked-List Body & Speed Scaling',
-    year: '2024 – 2026',
+    year: '2nd Sem',
     version: 'C11',
     category: 'cpp',
     badge: 'Game Engine • C11',
@@ -662,7 +662,7 @@ export const projects = [
     id: 'tictactoe',
     name: 'Tic Tac Toe in C++',
     subtitle: 'Two-Player Console Game with OOP Class & Multi-Round Scoreboard',
-    year: '2024 – 2026',
+    year: '3rd Sem',
     version: 'C++14',
     category: 'cpp',
     badge: 'OOP Game • C++14',
@@ -772,7 +772,7 @@ export const projects = [
     id: 'number-guess',
     name: 'Number Guessing Game',
     subtitle: 'Binary-Search Range-Narrowing Mind Reader in C++14',
-    year: '2024 – 2026',
+    year: '1st Sem • 2024',
     version: 'C++14',
     category: 'cpp',
     badge: 'Binary Search • C++14',
@@ -1065,17 +1065,18 @@ export const experienceData = {
       tags: ['HTML5', 'CSS3', 'Logo Design', 'Client Work', 'Internshala']
     },
     {
-      type: 'Internship Milestone',
-      title: 'First Industry Internship',
-      subtitle: 'Secured via Internshala',
-      icon: '🏆',
+      type: 'Appointment Letter',
+      title: 'Digital Crest.cloud',
+      subtitle: 'Freelance Website Developer • Issued 26 Dec 2026',
+      icon: '📄',
       accentColor: '#00e5ff',
-      description: 'Secured an early internship in 1st year through Internshala, applying data handling and software engineering concepts to practical real-world workflows.',
+      description: 'Appointed as an independent Freelance Website Developer for Digital Crest.cloud (Mumbai jurisdiction) to design, develop, test, and deliver a custom website per written specifications with full source handover.',
       deliverables: [
-        { icon: '💼', label: 'Practical Work', detail: 'Collaborated on codebases with strict deadlines' },
-        { icon: '📈', label: 'Industry Exposure', detail: 'Translated academic knowledge into usable software features' }
+        { icon: '📅', label: 'Engagement Window', detail: 'Start: 27 Dec 2026 → Delivery: 03 Jan 2027 (electronic acceptance)' },
+        { icon: '🛠️', label: 'Scope & Support', detail: 'Full website design, build & testing plus 15-day post-delivery bug fixes' },
+        { icon: '🔐', label: 'Handover & Terms', detail: 'Independent contractor • IP assignment, confidentiality & complete handover' }
       ],
-      tags: ['Internshala', 'Industry Exposure', '1st Year Milestone']
+      tags: ['Freelance Developer', 'Digital Crest.cloud', 'Appointment Letter', 'Mumbai', 'Dec 2026 – Jan 2027']
     }
   ],
   achievements: [
@@ -1088,10 +1089,12 @@ export const experienceData = {
 
 export const timeline = [
   { year: '2022', title: 'Class 10 — Govt. Excellence School Barghat', desc: 'Scored excellent marks under MP Board with strong math and science foundation.' },
-  { year: '2024', title: 'Class 12 — Govt. Excellence School Barghat', desc: 'Completed higher secondary education and commenced B.Tech in CSE at Bansal College of Engineering (RGPV).' },
-  { year: '2024', title: 'First Lines of Code in C & C++', desc: 'Mastered core programming concepts: variables, loops, arrays, pointers, and created CLI games (Snake, Tic Tac Toe).' },
-  { year: '2025', title: 'Certifications & Early Projects', desc: 'Earned Microsoft Excel & Cisco IoT certifications. Started Sentify (NLP), built MusafirHub (ML Travel), and delivered the Mumbai Civil Builder freelance website.' },
-  { year: '2026', title: 'Competitions, Live Deployments & ML Focus', desc: 'Won 1st Prize at TechnoVision 2026, Grand Finalist at Ideathon 2026 (PIMR), earned SSRGSP Cyber Security & AI/ML certification, and shipped Sentify v1.0.5 (Streamlit, Gemini AI, Docker & Android APK).' }
+  { year: '2024', title: 'Class 12 & B.Tech CSE Start', desc: 'Completed higher secondary education at Govt. Excellence School Barghat and started B.Tech in CSE at Bansal College of Engineering (RGPV, Batch 2024–2028).' },
+  { year: '1st Sem • 2024', title: 'Number Guessing Game (C++)', desc: 'Built my first CLI project in Semester 1 while learning C & C++ fundamentals — later refined into a binary-search range-narrowing mind reader in C++14.' },
+  { year: '2nd Sem', title: 'Snake Game in C', desc: 'Developed a modular 32×18 terminal Snake engine using linked lists, non-blocking keyboard input, speed scaling, and persistent high scores.' },
+  { year: '3rd Sem', title: 'Tic Tac Toe in C++ & Certifications', desc: 'Built a single-file OOP two-player Tic Tac Toe game with 8-line win detection and scoreboard; earned Microsoft Excel, Cisco IoT & NASSCOM credentials.' },
+  { year: '4th Sem', title: 'Civil Builder Website (Freelance)', desc: 'Delivered a paid freelance landing page and logo for Lotus Builders & Developers (Dombivli-Kalyan, Mumbai) secured via Internshala.' },
+  { year: '5th Sem • 2026', title: 'AgriConnect, Sentify, MusafirHub & New Appointment', desc: 'Built AgriConnect (Next.js + 3-tier Voice AI), Sentify v1.0.5 (Streamlit + Gemini AI + Android APK), and MusafirHub (ML travel analytics). Won 1st Prize at TechnoVision 2026, Grand Finalist at Ideathon 2026 (PIMR), earned SSRGSP Cyber Security & AI/ML cert, and received a Freelance Website Developer appointment letter from Digital Crest.cloud (Dec 2026).' }
 ]
 
 export const certifications = [
