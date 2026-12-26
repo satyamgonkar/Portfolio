@@ -484,7 +484,7 @@ export const projects = [
     ],
     status: 'Completed',
     statusClass: 'status-done',
-    github: 'https://github.com/satyamgonkar/Portfolio',
+    github: 'https://github.com/satyamgonkar/Number-Guessing-Game-CPP',
     featured: false
   },
   {
