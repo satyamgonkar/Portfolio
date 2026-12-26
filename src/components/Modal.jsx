@@ -2,6 +2,10 @@ import { useEffect } from 'react'
 import { SentifyModalContent } from './SentifyShowcase'
 import { SnakeModalContent } from './SnakeShowcase'
 import { TicTacToeModalContent } from './TicTacToeShowcase'
+import { NumberGuessModalContent } from './NumberGuessShowcase'
+import { AegisModalContent } from './AegisShowcase'
+import { CivilBuilderModalContent } from './CivilBuilderShowcase'
+import { AgriConnectModalContent } from './AgriConnectShowcase'
 import { PortfolioModalContent } from './PortfolioShowcase'
 
 export default function Modal({ data, onClose }) {
@@ -24,6 +28,10 @@ export default function Modal({ data, onClose }) {
   const isSentify = data.customView === 'sentify'
   const isSnake = data.customView === 'snake'
   const isTicTacToe = data.customView === 'tictactoe'
+  const isNumberGuess = data.customView === 'numberguess'
+  const isAegis = data.customView === 'aegis'
+  const isCivilBuilder = data.customView === 'civilbuilder'
+  const isAgriConnect = data.customView === 'agriconnect'
   const isPortfolio = data.customView === 'portfolio'
 
   return (
@@ -36,6 +44,14 @@ export default function Modal({ data, onClose }) {
             ? 'modal-snake'
             : isTicTacToe
             ? 'modal-ttt'
+            : isNumberGuess
+            ? 'modal-ng'
+            : isAegis
+            ? 'modal-aegis'
+            : isCivilBuilder
+            ? 'modal-cb'
+            : isAgriConnect
+            ? 'modal-ac'
             : isPortfolio
             ? 'modal-pf'
             : ''
@@ -51,6 +67,14 @@ export default function Modal({ data, onClose }) {
           <SnakeModalContent data={data} onClose={onClose} />
         ) : isTicTacToe ? (
           <TicTacToeModalContent data={data} onClose={onClose} />
+        ) : isNumberGuess ? (
+          <NumberGuessModalContent data={data} onClose={onClose} />
+        ) : isAegis ? (
+          <AegisModalContent data={data} onClose={onClose} />
+        ) : isCivilBuilder ? (
+          <CivilBuilderModalContent data={data} onClose={onClose} />
+        ) : isAgriConnect ? (
+          <AgriConnectModalContent data={data} onClose={onClose} />
         ) : isPortfolio ? (
           <PortfolioModalContent data={data} onClose={onClose} />
         ) : (

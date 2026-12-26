@@ -3,6 +3,10 @@ import { projects } from '../data/content'
 import { SentifyCardBanner } from './SentifyShowcase'
 import { SnakeCardBanner } from './SnakeShowcase'
 import { TicTacToeCardBanner } from './TicTacToeShowcase'
+import { NumberGuessCardBanner } from './NumberGuessShowcase'
+import { AegisCardBanner } from './AegisShowcase'
+import { CivilBuilderCardBanner } from './CivilBuilderShowcase'
+import { AgriConnectCardBanner } from './AgriConnectShowcase'
 import { PortfolioCardBanner } from './PortfolioShowcase'
 
 export default function Projects({ openModal }) {
@@ -96,14 +100,34 @@ export default function Projects({ openModal }) {
               const isSentify = project.customView === 'sentify'
               const isSnake = project.customView === 'snake'
               const isTicTacToe = project.customView === 'tictactoe'
+              const isNumberGuess = project.customView === 'numberguess'
+              const isAegis = project.customView === 'aegis'
+              const isCivilBuilder = project.customView === 'civilbuilder'
+              const isAgriConnect = project.customView === 'agriconnect'
               const isPortfolio = project.customView === 'portfolio'
-              const isShowcase = isSentify || isSnake || isTicTacToe || isPortfolio
+              const isShowcase =
+                isSentify ||
+                isSnake ||
+                isTicTacToe ||
+                isNumberGuess ||
+                isAegis ||
+                isCivilBuilder ||
+                isAgriConnect ||
+                isPortfolio
               const showcaseClass = isSentify
                 ? 'sentify'
                 : isSnake
                 ? 'snake'
                 : isTicTacToe
                 ? 'ttt'
+                : isNumberGuess
+                ? 'ng'
+                : isAegis
+                ? 'aegis'
+                : isCivilBuilder
+                ? 'cb'
+                : isAgriConnect
+                ? 'ac'
                 : isPortfolio
                 ? 'pf'
                 : ''
@@ -120,6 +144,14 @@ export default function Projects({ openModal }) {
                     <SnakeCardBanner project={project} />
                   ) : isTicTacToe ? (
                     <TicTacToeCardBanner project={project} />
+                  ) : isNumberGuess ? (
+                    <NumberGuessCardBanner project={project} />
+                  ) : isAegis ? (
+                    <AegisCardBanner project={project} />
+                  ) : isCivilBuilder ? (
+                    <CivilBuilderCardBanner project={project} />
+                  ) : isAgriConnect ? (
+                    <AgriConnectCardBanner project={project} />
                   ) : isPortfolio ? (
                     <PortfolioCardBanner project={project} />
                   ) : (
@@ -159,6 +191,14 @@ export default function Projects({ openModal }) {
                               ? 'tech-tag-more-snake'
                               : isTicTacToe
                               ? 'tech-tag-more-ttt'
+                              : isNumberGuess
+                              ? 'tech-tag-more-ng'
+                              : isAegis
+                              ? 'tech-tag-more-aegis'
+                              : isCivilBuilder
+                              ? 'tech-tag-more-cb'
+                              : isAgriConnect
+                              ? 'tech-tag-more-ac'
                               : isPortfolio
                               ? 'tech-tag-more-pf'
                               : ''
@@ -193,7 +233,11 @@ export default function Projects({ openModal }) {
                           })
                         }
                       >
-                        {isShowcase ? 'Explore Case Study →' : 'Read Full Details →'}
+                        {isAegis
+                          ? 'Explore Concept →'
+                          : isShowcase
+                          ? 'Explore Case Study →'
+                          : 'Read Full Details →'}
                       </button>
 
                       {isSentify && (
@@ -276,6 +320,87 @@ export default function Projects({ openModal }) {
                               className="ttt-quick-link"
                             >
                               Build
+                            </a>
+                          )}
+                        </div>
+                      )}
+
+                      {isNumberGuess && (
+                        <div className="ng-card-links">
+                          {project.github && (
+                            <a
+                              href={project.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="ng-quick-link primary"
+                            >
+                              GitHub ↗
+                            </a>
+                          )}
+                          {project.readmeUrl && (
+                            <a
+                              href={project.readmeUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="ng-quick-link"
+                            >
+                              Guide
+                            </a>
+                          )}
+                        </div>
+                      )}
+
+                      {isAegis && (
+                        <div className="aegis-card-links">
+                          <span className="aegis-concept-pill">Concept Only</span>
+                        </div>
+                      )}
+
+                      {isCivilBuilder && (
+                        <div className="cb-card-links">
+                          {project.github && (
+                            <a
+                              href={project.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="cb-quick-link primary"
+                            >
+                              GitHub ↗
+                            </a>
+                          )}
+                          {project.readmeUrl && (
+                            <a
+                              href={project.readmeUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="cb-quick-link"
+                            >
+                              Demo
+                            </a>
+                          )}
+                        </div>
+                      )}
+
+                      {isAgriConnect && (
+                        <div className="ac-card-links">
+                          {project.github && (
+                            <a
+                              href={project.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="ac-quick-link primary"
+                            >
+                              GitHub ↗
+                            </a>
+                          )}
+                          {project.readmeUrl && (
+                            <a
+                              href={project.readmeUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="ac-quick-link"
+                            >
+                              AI Docs
                             </a>
                           )}
                         </div>

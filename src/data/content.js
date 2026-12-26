@@ -182,65 +182,366 @@ export const projects = [
   {
     id: 'agriconnect',
     name: 'AgriConnect',
+    subtitle: 'Direct Farm-to-Market Platform with 3-Tier Bilingual Voice AI',
     year: '2025 – Present',
+    version: 'Next.js 14',
     category: 'web',
-    badge: 'Live Marketplace',
+    badge: 'Full-Stack Marketplace',
     icon: '🌾',
-    tags: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Gemini AI', 'Tailwind'],
-    summary: 'Direct marketplace connecting farmers with wholesalers and consumers, featuring AI voice listings and mandi price trends.',
-    description: 'A multi-portal agricultural marketplace designed to eliminate middleman margins. Features voice-assisted bilingual (Hindi/English) product listings powered by Gemini AI, automated APMC mandi price suggestions, and 30+ optimized routes.',
+    customView: 'agriconnect',
+    tags: ['Next.js 14', 'React 18', 'TypeScript', 'Custom CSS', 'Neon Postgres', 'Gemini AI', 'Groq Llama 3.3', 'Zustand', 'Twilio Verify', 'React-Leaflet', 'Recharts', 'Vitest'],
+    summary: 'Multi-portal agricultural marketplace (65 routes, 19 APIs, 8 Zustand stores) connecting farmers, wholesalers, and consumers with Hindi/English voice AI listings and APMC mandi pricing.',
+    description: 'A collaborative full-stack Next.js 14 + Neon Serverless Postgres marketplace built with a 100% custom CSS design system (no Tailwind). Features 4 portals (Farmer, Wholesaler, Consumer, Admin), 240+ Hindi localization strings, Twilio Verify OTP login, Leaflet farm mapping, client-side image compression, and a resilient 3-tier voice AI agent (Gemini 2.0 Flash with 3-key rotation → Groq Llama 3.3 70B → 696-line offline rule-based NLP).',
     highlights: [
-      '4 distinct portals: Farmers, Wholesalers, Consumers, and Admin',
-      'Voice-first Hindi/English form auto-fill powered by Gemini AI API',
-      'Live APMC mandi pricing engine scraped for accurate crop value estimation',
-      'Deploys effortlessly with zero client-side hydration bugs'
+      '4 distinct portals across 65 App Router pages, 19 serverless API routes, and 8 Zustand state stores',
+      '3-tier bilingual voice AI fallback: Gemini 2.0 Flash (3-key round-robin) → Groq Llama 3.3 70B → offline rule-based NLP (696 LOC)',
+      'Hindi/Devanagari crop mapping, unit normalization (quintal/bori/katta/peti → kg), and 10 voice intents via Web Speech API + TTS',
+      '100% custom CSS design architecture (no Tailwind) with hydration-safe Hindi/English localization (240+ translations)',
+      'Neon Serverless Postgres, Twilio Verify OTP auth, React-Leaflet field mapping, Recharts analytics & browser image compression',
+      'Cheerio + Groq APMC mandi pricing support and Netlify SSR deployment (@netlify/plugin-nextjs)'
     ],
     status: 'Active',
     statusClass: 'status-live',
-    github: 'https://github.com/satyamgonkar',
-    featured: true
+    github: 'https://github.com/AmoghRaghuwanshi/agriconnect-final',
+    readmeUrl: 'https://github.com/AmoghRaghuwanshi/agriconnect-final/blob/main/AI_SYSTEM.md',
+    featured: true,
+    caseStudy: {
+      quickStats: [
+        { value: '65', label: 'Next.js App Routes' },
+        { value: '19', label: 'Serverless API Routes' },
+        { value: '8', label: 'Zustand State Stores' },
+        { value: '3-Tier', label: 'Voice AI Fallback Chain' }
+      ],
+      aiTiers: [
+        {
+          key: 'gemini',
+          label: 'TIER 1 • GEMINI',
+          criteria: 'gemini-2.0-flash × 3 Keys',
+          meaning: 'Primary LLM with round-robin key rotation on 429 limits, structured JSON output, and temperature 0.1.'
+        },
+        {
+          key: 'groq',
+          label: 'TIER 2 • GROQ',
+          criteria: 'llama-3.3-70b-versatile',
+          meaning: 'Ultra-fast backup LLM using the same system prompt whenever all Gemini keys are exhausted.'
+        },
+        {
+          key: 'local',
+          label: 'TIER 3 • OFFLINE',
+          criteria: '696-LOC Rule-Based NLP',
+          meaning: 'Zero-cost regex + Hindi/Devanagari dictionary engine parsing crops, units, prices & intents offline.'
+        }
+      ],
+      voiceSteps: [
+        { step: '01', title: 'Speech-to-Text', desc: 'MicFAB captures live Hindi/English voice via Web Speech API (hi-IN).' },
+        { step: '02', title: 'POST /api/agent', desc: 'Sends transcript & language to the server-side agent route.' },
+        { step: '03', title: '3-Tier Extraction', desc: 'Gemini → Groq → offline regex extracts crop, variety, kg qty & ₹/kg price.' },
+        { step: '04', title: 'Map Intent', desc: 'Classifies into 10 intents (CREATE_LISTING, CHECK_MANDI_PRICE, etc.).' },
+        { step: '05', title: 'Hindi TTS Reply', desc: 'Speaks confirmation back through browser SpeechSynthesis.' },
+        { step: '06', title: 'Auto-Fill & Route', desc: 'Navigates to the target screen and prefills form fields from query params.' }
+      ],
+      explorerTabs: [
+        {
+          id: 'portals',
+          label: '4 Portals',
+          items: [
+            { title: '/farmer/*', desc: 'Dashboard, listings, my-fields, calendar, forecast, income, score, weather, yield' },
+            { title: '/wholesaler/*', desc: 'Browse, RFQ, standing orders, credit, favourites, invoices, orders & profile' },
+            { title: '/marketplace/*', desc: 'Consumer storefront, cart, checkout, payment, success, orders & mandi rates' },
+            { title: '/admin/*', desc: 'Analytics, farmers, wholesalers, users, mandi, disputes, orders & support' }
+          ]
+        },
+        {
+          id: 'intents',
+          label: '10 Voice Intents',
+          items: [
+            { title: 'CREATE_LISTING', desc: 'Extracts crop, qty & ₹/kg price and prefills /farmer/listings/new' },
+            { title: 'CHECK_MANDI_PRICE', desc: 'Routes straight to live APMC /mandi price insights' },
+            { title: 'VIEW_ORDERS / INCOME', desc: 'Opens /farmer/orders or /farmer/income hands-free' },
+            { title: 'PAUSE / RESUME / EDIT', desc: 'Manages active crop listings and price updates' },
+            { title: 'VIEW_SCORE / DELIVERY', desc: 'Checks farmer accuracy score or marks out-for-delivery' },
+            { title: 'HELP', desc: 'Shows spoken command guide overlay without leaving the page' }
+          ]
+        },
+        {
+          id: 'apis',
+          label: 'API Routes (19)',
+          items: [
+            { title: '/api/agent/process', desc: 'Server-side 3-tier AI voice transcript processor' },
+            { title: '/api/listings & /orders', desc: 'Marketplace inventory CRUD, checkout & order lifecycle' },
+            { title: '/api/mandi & /forecast', desc: 'APMC mandi prices, Cheerio scraping & crop forecasts' },
+            { title: '/api/fields & /weather', desc: 'GIS field mapping (React-Leaflet) & weather endpoints' },
+            { title: '/api/auth & /users', desc: 'Twilio Verify OTP authentication & role-based guards' },
+            { title: '/api/analysis & /stats', desc: 'Dashboard metrics, accuracy scores & DB utilities' }
+          ]
+        },
+        {
+          id: 'units',
+          label: 'HI / Unit Maps',
+          items: [
+            { title: '1 quintal (क्विंटल)', desc: 'Normalized to 100 kg (per-quintal price ÷ 100)' },
+            { title: '1 bori / katta', desc: 'Normalized to 50 kg in both LLM & regex parsers' },
+            { title: '1 peti (पेटी)', desc: 'Normalized to 20 kg crate weight' },
+            { title: '42+ Crop Aliases', desc: 'Maps gehun/गेहूं, pyaz/प्याज, tamatar, dhan, kapas & more' }
+          ]
+        },
+        {
+          id: 'stores',
+          label: 'Zustand Stores (8)',
+          items: [
+            { title: 'authStore & adminStore', desc: 'Session auth, role gates & admin portal state' },
+            { title: 'cartStore & orderStore', desc: 'Shopping cart items, checkout & order history' },
+            { title: 'listingStore & rfqStore', desc: 'Crop listings plus wholesaler bulk RFQ flows' },
+            { title: 'standingOrder & language', desc: 'Recurring B2B orders & hydration-safe HI/EN toggle' }
+          ]
+        }
+      ],
+      modules: [
+        { path: 'app/', desc: '65 App Router pages spanning Farmer, Wholesaler, Consumer & Admin portals' },
+        { path: 'app/api/agent/process/route.ts', desc: 'Unified endpoint driving the 3-tier voice AI pipeline' },
+        { path: 'lib/services/agent/', desc: 'geminiRotation.ts, ruleBasedFallback.ts (696 LOC), intentActions & TTS' },
+        { path: 'components/farmer/MicFAB.tsx', desc: 'Global floating mic button with waveform & state transitions' },
+        { path: 'lib/db.ts & scripts/', desc: 'Neon Serverless Postgres client + GIS/analysis table setup scripts' },
+        { path: 'lib/i18n/translations.ts', desc: 'Hydration-safe Hindi & English localization across portals' },
+        { path: 'store/', desc: '8 modular Zustand stores isolating auth, cart, listings, RFQs & orders' },
+        { path: 'netlify.toml & TECH_STACK.md', desc: 'Netlify Next.js SSR config plus full architecture documentation' }
+      ],
+      limitations: [
+        'Custom CSS design system (no Tailwind) — intentionally separated from the old portfolio tag.',
+        'Voice STT uses the browser-native Web Speech API, which works best in Chromium browsers.',
+        'Collaborative repository hosted under github.com/AmoghRaghuwanshi/agriconnect-final.'
+      ]
+    }
   },
   {
     id: 'civil-builder',
     name: 'Civil Builder Landing Page',
+    subtitle: 'Lotus Builders & Developers — Dombivli-Kalyan Real Estate Site',
     year: '2025',
+    version: 'Freelance',
     category: 'freelance',
     badge: 'Paid Freelance Client',
     icon: '🏗️',
-    tags: ['HTML5', 'CSS3', 'JavaScript', 'Logo Design', 'Freelance'],
-    summary: 'Professional landing page and logo design delivered for a Mumbai-based civil construction enterprise.',
-    description: 'A custom landing page and brand identity logo crafted for a real construction company in Mumbai via Internshala Freelance. Optimized for lead generation, project portfolio display, and mobile responsiveness.',
+    customView: 'civilbuilder',
+    tags: ['HTML5', 'CSS3', 'JavaScript', 'Font Awesome 6', 'Web3Forms', 'Responsive Grid', 'Logo Design', 'Freelance'],
+    summary: 'Paid Internshala freelance landing page and logo design for Lotus Builders & Developers (Dombivli-Kalyan, Mumbai), featuring MAHARERA showcase, amenities, floor plans, and Web3Forms lead capture.',
+    description: 'A real-world client website and brand logo delivered via Internshala Freelance for Lotus Builders & Developers in Dombivli-Kalyan, Mumbai. Built with clean HTML5, CSS3, and vanilla JavaScript, showcasing 3 residential projects (Yashashree Heights G+7, Prathamesh Plaza G+5, and an upcoming luxury tower), MAHARERA registration details, external amenities, construction specifications, floor-plan layout, leadership profiles, and an async Web3Forms inquiry form with spam protection.',
     highlights: [
-      'Real-world client project secured and delivered on Internshala',
-      'Designed custom vector logo reflecting construction industry strength',
-      'Includes service showcases, project galleries, and lead generation forms',
-      'Passed client review with 100% satisfaction on first release'
+      'Real-world paid freelance client project delivered for Lotus Builders & Developers (Dombivli-Kalyan, Mumbai)',
+      'Showcases 3 projects: Yashashree Heights (G+7 Ongoing, MAHARERA P51700079342), Prathamesh Plaza (G+5 Completed), and New Luxury Tower (Upcoming)',
+      'Detailed flagship breakdown: 6 external amenities, 8 material specifications, nearby & upcoming infra, and floor-plan layout',
+      'Working async Web3Forms inquiry form (fetch POST + JSON feedback + hidden botcheck honeypot) and smooth anchor scrolling',
+      'Custom responsive CSS Grid layout styled in brand Lotus Magenta (#E91E63) and Architectural Blue (#0077B6)',
+      'Leadership section highlighting Ankush Padalkar and Reshma Padalkar (B.E. Civil)'
     ],
     status: 'Delivered',
     statusClass: 'status-live',
-    github: 'https://github.com/satyamgonkar/Portfolio',
-    featured: true
+    github: 'https://github.com/satyamgonkar/lotusBuilder_webpage',
+    readmeUrl: 'https://github.com/satyamgonkar/lotusBuilder_webpage/blob/main/demo/index.html',
+    featured: true,
+    caseStudy: {
+      quickStats: [
+        { value: '3 Projects', label: 'Ongoing, Done, Upcoming' },
+        { value: 'G+7 Tower', label: 'Flagship Showcase' },
+        { value: '6 + 8', label: 'Amenities & Specs' },
+        { value: 'Web3Forms', label: 'Async Lead Inquiry' }
+      ],
+      properties: [
+        {
+          statusKey: 'ongoing',
+          statusLabel: 'ONGOING PROJECT',
+          name: 'Yashashree Heights',
+          meta: 'G+7 Storey • Dombivali-East',
+          desc: 'MAHARERA Reg: P51700079342 • Vastu-compliant, proposed 9m road, KDMC water & floor-plan layout.'
+        },
+        {
+          statusKey: 'done',
+          statusLabel: 'COMPLETED',
+          name: 'Prathamesh Plaza',
+          meta: 'G+5 Storey • Dombivali-East',
+          desc: 'Completed residential tower handed over on schedule with customer satisfaction focus.'
+        },
+        {
+          statusKey: 'soon',
+          statusLabel: 'UPCOMING',
+          name: 'New Luxury Tower',
+          meta: 'Upcoming • Dombivali-East',
+          desc: 'Teaser card for the next premium residential development with teaser preview imagery.'
+        }
+      ],
+      sections: [
+        { step: '01', title: 'Sticky Nav & Hero', desc: 'Logo mark, 5 anchor links, full-bleed hero banner & Book A Site Visit CTA.' },
+        { step: '02', title: 'Who We Are', desc: '5+ year developer background, Vision & Mission callout, and 4 quality pillars.' },
+        { step: '03', title: 'Project Portfolio', desc: '3-card status grid for Ongoing, Completed, and Upcoming Dombivali towers.' },
+        { step: '04', title: 'Ongoing Deep Dive', desc: 'Yashashree Heights RERA tag, 6 amenities, 8 specs, connectivity & floor plan.' },
+        { step: '05', title: 'Leadership Team', desc: 'Cards for Ankush Padalkar (10 yrs exp) & Reshma Padalkar (B.E. Civil).' },
+        { step: '06', title: 'Contact & Leads', desc: 'Sonarpada office info plus async Web3Forms POST form with honeypot guard.' }
+      ],
+      explorerTabs: [
+        {
+          id: 'amenities',
+          label: 'Amenities (6)',
+          items: [
+            { title: 'Power Backup', desc: 'Common area power backup & branded lift backup' },
+            { title: 'Terrace Gymnasium', desc: 'Dedicated rooftop gym space for residents' },
+            { title: '2 & 4 Wheeler Parking', desc: 'Ample parking space planned on premises' },
+            { title: 'Solar Panels', desc: 'Rooftop solar panel installation on terrace' },
+            { title: 'Earthquake Resistant', desc: 'Structural safety built to seismic resistance standards' },
+            { title: 'Branded Lift', desc: 'Elevator installation backed up for power outages' }
+          ]
+        },
+        {
+          id: 'specs',
+          label: 'Specifications (8)',
+          items: [
+            { title: 'Flooring & Walls', desc: '32×32 vitrified tiles (anti-skid balcony) & gypsum finish' },
+            { title: 'Kitchen Setup', desc: 'Granite platform, stainless steel sink & designer wall tiles' },
+            { title: 'Windows & Doors', desc: 'Powder-coated sliding French windows & decorative main door' },
+            { title: 'Electrical & Plumbing', desc: 'Modular switches, AC/TV points & concealed plumbing' },
+            { title: 'Storage Provision', desc: 'Dedicated loft storage included in apartments' },
+            { title: 'Utilities', desc: 'Proposed 9m road access, Vastu-compliant & KDMC water' }
+          ]
+        },
+        {
+          id: 'connectivity',
+          label: 'Connectivity',
+          items: [
+            { title: 'Nearby (2 Mins)', desc: 'Metro Station, D’Mart, R Mall & local schools' },
+            { title: 'Airport Access', desc: 'Upcoming airport connectivity corridor' },
+            { title: 'Kalyan Ring Roads', desc: 'Regional arterial access across Dombivli-Kalyan' },
+            { title: 'Tunnel & Bullet Train', desc: 'Airoli-Katai Tunnel & Ahmedabad-Mumbai Bullet Train' }
+          ]
+        },
+        {
+          id: 'leadform',
+          label: 'Web3Forms Flow',
+          items: [
+            { title: 'Async Fetch Submit', desc: 'POSTs JSON form data to api.web3forms.com/submit' },
+            { title: 'Botcheck Honeypot', desc: 'Hidden checkbox guards against automated spam submissions' },
+            { title: 'Inline Status Feedback', desc: 'Shows sending, success (5s auto-clear) & error states' },
+            { title: 'Smooth Anchor Scroll', desc: 'Vanilla JS intercepts # links for smooth section navigation' }
+          ]
+        }
+      ],
+      modules: [
+        { path: 'demo/index.html', desc: '485-line semantic landing page covering all 6 sections & inquiry form' },
+        { path: 'demo/style.css', desc: '631-line responsive stylesheet (#E91E63 primary & #0077B6 secondary)' },
+        { path: 'demo/script.js', desc: 'Smooth scrolling & async Web3Forms JSON submission handler' },
+        { path: 'demo/*.jpeg', desc: '5 local assets: logo, Yashashree, Prathamesh, floor plan & upcoming teaser' },
+        { path: 'README.md', desc: 'Mumbai Civil Builders overview, feature list & tech stack summary' }
+      ],
+      limitations: [
+        'Static HTML/CSS/JS showcase living under demo/ without a bundler or live Pages URL linked yet.',
+        'Minor cleanup items exist in the repo: leading slash image paths (/image.jpeg, /blurbuilding.jpeg) and a .comm email typo.'
+      ]
+    }
   },
   {
     id: 'aegis-link',
     name: 'Aegis Link',
+    subtitle: 'Smart-Home Keyless Entry, Automation & Safety Platform',
     year: '2025',
+    version: 'IoT Concept',
     category: 'iot',
-    badge: 'Hardware Concept',
+    badge: 'Hardware Concept • IoT',
     icon: '🏠',
-    tags: ['IoT', 'RFID', 'NFC', 'Motion Sensors', 'Gas Sensors', 'C++'],
-    summary: 'Smart-home platform with keyless entry and switchless appliance control using multi-sensor arrays.',
-    description: 'An integrated IoT home automation and safety suite. Aegis Link uses RFID/NFC modules for keyless door access and infrared/motion sensors to control lighting and appliances without manual switches.',
+    customView: 'aegis',
+    tags: ['IoT', 'RFID', 'NFC', 'PIR Motion', 'IR Sensors', 'Gas Sensors', 'C++', 'Microcontrollers'],
+    summary: 'Smart-home hardware concept combining RFID/NFC keyless entry, switchless motion-driven appliance control, gas-hazard buzzer alerts, and a central SaaS dashboard.',
+    description: 'An integrated IoT home automation and safety concept. Aegis Link pairs RFID/NFC authentication modules for keyless door entry with infrared, PIR motion, and ambient light sensors for switchless lighting and appliance control, plus gas sensors wired to alert buzzers and a central SaaS web dashboard connected to microcontrollers.',
     highlights: [
-      'RFID and NFC authentication modules for keyless entry security',
-      'Automated appliance toggling using ambient PIR motion and light sensors',
-      'Hazard detection system using gas sensors with alert buzzers',
-      'Central SaaS web dashboard connected to microcontrollers'
+      'RFID and NFC authentication modules for keyless entry door security',
+      'Automated appliance and lighting toggling using ambient light, IR, and PIR motion sensors',
+      'Hazard detection system using gas sensors with immediate buzzer alerts',
+      'Central SaaS web dashboard concept connected to microcontroller nodes'
     ],
     status: 'Completed',
     statusClass: 'status-done',
     github: 'https://github.com/satyamgonkar',
-    featured: false
+    featured: false,
+    caseStudy: {
+      quickStats: [
+        { value: '3 Layers', label: 'Access, Auto, Safety' },
+        { value: '4 Modules', label: 'RFID, PIR/IR, Gas, Web' },
+        { value: 'C++', label: 'Microcontroller Logic' },
+        { value: 'Concept', label: 'No Public Repo Yet' }
+      ],
+      layers: [
+        {
+          key: 'access',
+          label: 'ACCESS',
+          criteria: 'RFID & NFC Entry',
+          meaning: 'Handles keyless door access by authenticating authorized RFID cards and NFC tags before unlocking.'
+        },
+        {
+          key: 'auto',
+          label: 'AUTOMATE',
+          criteria: 'Switchless PIR & IR',
+          meaning: 'Reads ambient light, infrared, and motion triggers to toggle lighting and appliances hands-free.'
+        },
+        {
+          key: 'safety',
+          label: 'PROTECT',
+          criteria: 'Gas Sensor & Buzzer',
+          meaning: 'Monitors air safety with gas sensor arrays and activates alert buzzers when hazard levels spike.'
+        }
+      ],
+      flowSteps: [
+        { step: '01', title: 'Sense', desc: 'RFID/NFC readers, PIR/IR motion, ambient light & gas sensors capture events.' },
+        { step: '02', title: 'Sample MCU', desc: 'Microcontroller C++ logic reads sensor states across connected input modules.' },
+        { step: '03', title: 'Authenticate', desc: 'Validates RFID/NFC tag credentials before granting keyless door access.' },
+        { step: '04', title: 'Switch Loads', desc: 'Toggles lighting and home appliances without manual wall switches.' },
+        { step: '05', title: 'Alert Hazard', desc: 'Triggers audible alert buzzers whenever gas sensors detect a hazard.' },
+        { step: '06', title: 'SaaS Dashboard', desc: 'Surfaces node status and safety alerts inside a central web dashboard concept.' }
+      ],
+      explorerTabs: [
+        {
+          id: 'access',
+          label: 'Access (RFID/NFC)',
+          items: [
+            { title: 'RFID Module', desc: 'Card-based credential check for keyless door entry' },
+            { title: 'NFC Module', desc: 'Tap-to-unlock access with compatible NFC tags or devices' },
+            { title: 'Entry Security', desc: 'Reduces reliance on physical keys with fast local checks' },
+            { title: 'Access Control Flow', desc: 'Separates authorized entry events from unverified scans' }
+          ]
+        },
+        {
+          id: 'auto',
+          label: 'Automation (PIR/IR)',
+          items: [
+            { title: 'PIR Motion Sensors', desc: 'Detects occupancy to switch room lighting automatically' },
+            { title: 'Infrared Sensors', desc: 'Enables touchless/switchless appliance triggering' },
+            { title: 'Ambient Light Sensing', desc: 'Avoids turning lights on unnecessarily in bright daylight' },
+            { title: 'Energy Convenience', desc: 'Cuts idle appliance usage through automated shutoff' }
+          ]
+        },
+        {
+          id: 'safety',
+          label: 'Safety (Gas Sensor)',
+          items: [
+            { title: 'Gas Sensor Array', desc: 'Continuously monitors ambient air for gas-leak hazards' },
+            { title: 'Alert Buzzers', desc: 'Provides instant local audible warnings on threshold breaches' },
+            { title: 'Always-On Monitoring', desc: 'Runs alongside entry and automation checks on the MCU' },
+            { title: 'Safety-First Priority', desc: 'Flags hazard events ahead of routine switching tasks' }
+          ]
+        },
+        {
+          id: 'dashboard',
+          label: 'Dashboard (SaaS)',
+          items: [
+            { title: 'Central Web Portal', desc: 'Designed as a unified view over connected microcontroller nodes' },
+            { title: 'Appliance Oversight', desc: 'Groups keyless access, lighting & safety into one interface' },
+            { title: 'Hazard Alert Visibility', desc: 'Surfaces gas sensor warnings alongside local buzzer alarms' },
+            { title: 'Concept Status', desc: 'Architecture stage — no public source repo or live URL yet' }
+          ]
+        }
+      ],
+      limitations: [
+        'Hardware concept — no public GitHub repository, firmware source, or wiring schematic published yet.',
+        'Dashboard and microcontroller sync depend on physical hardware assembly and network connectivity.',
+        'No dedicated live demo URL available at this stage.'
+      ]
+    }
   },
   {
     id: 'snake-game',
@@ -470,22 +771,122 @@ export const projects = [
   {
     id: 'number-guess',
     name: 'Number Guessing Game',
-    year: '2024',
+    subtitle: 'Binary-Search Range-Narrowing Mind Reader in C++14',
+    year: '2024 – 2026',
+    version: 'C++14',
     category: 'cpp',
-    badge: 'CLI Game',
+    badge: 'Binary Search • C++14',
     icon: '🎯',
-    tags: ['C++', 'Randomization', 'CLI'],
-    summary: 'Interactive guess-the-number game with dynamic hints and difficulty modes.',
-    description: 'CLI game written in C++ where the computer picks a pseudo-random number within a range. The player gets directional feedback ("Go Higher", "Go Lower") and attempt counters to refine their guesses.',
+    customView: 'numberguess',
+    tags: ['C++14', 'Binary Search', 'CLI', 'Algorithms', 'Input Validation', 'Session Stats', 'Zero Libs'],
+    summary: 'Think of any secret number and the C++14 engine pinpoints it in at most ⌈log₂ N⌉ yes/no range questions, with custom ranges up to ±1,000,000, mismatch detection, and per-mode best scores.',
+    description: 'A single-file C++14 console mind-reader (main.cpp, 432 lines) with zero external libraries. Instead of making you guess, the computer applies overflow-safe binary search — splitting [low, high] at mid = low + (high - low) / 2 — to pinpoint your secret number in at most ⌈log₂(max − min + 1)⌉ yes/no questions. Supports Easy, Medium, Hard, and signed Custom ranges (−1,000,000 to 1,000,000), strict integer parsing, clean q/EOF exits, contradictory-answer mismatch detection, and a full session summary.',
     highlights: [
-      'Custom range generator and seed-based random number calculation',
-      'Interactive hint feedback loop for efficient binary search learning',
-      'Multiple difficulty levels adjusting upper number bounds'
+      'Overflow-safe binary search (mid = low + (high - low) / 2) guaranteeing at most ⌈log₂(max − min + 1)⌉ questions',
+      '4 modes: Easy (1–50, ≤6 Qs), Medium (1–100, ≤7 Qs), Hard (1–500, ≤9 Qs), and Custom (−1,000,000 to 1,000,000)',
+      'Strict ASCII whitespace-trimmed parseInt() & readYesNo() rejecting non-numeric, float, overflow & out-of-range input',
+      'Detects contradictory yes/no answers via RoundOutcome::Mismatch when no number remains in the range',
+      'Tracks fewest questions per mode (bestScores[4]) and prints rounds, wins, mismatches, quits & average questions on exit',
+      'Zero external libraries (<iomanip>, <iostream>, <string>) — compiles under g++ -Wall -Wextra -Werror -pedantic -std=c++14'
     ],
-    status: 'Completed',
+    status: '1-Player',
     statusClass: 'status-done',
     github: 'https://github.com/satyamgonkar/Number-Guessing-Game-CPP',
-    featured: false
+    readmeUrl: 'https://github.com/satyamgonkar/Number-Guessing-Game-CPP#how-to-play',
+    featured: false,
+    caseStudy: {
+      quickStats: [
+        { value: '4 Modes', label: 'Easy, Med, Hard, Custom' },
+        { value: '⌈log₂ N⌉', label: 'Worst-Case Guarantee' },
+        { value: '432 LOC', label: 'Single-File main.cpp' },
+        { value: '0', label: 'External Libraries' }
+      ],
+      mechanics: [
+        {
+          key: 'halving',
+          label: 'HALVING',
+          criteria: 'O(log N) Midpoint Split',
+          meaning: 'Computes low + (high - low) / 2 every turn to cut the remaining range in half without integer overflow.'
+        },
+        {
+          key: 'validation',
+          label: 'VALIDATION',
+          criteria: 'Strict parseInt & EOF',
+          meaning: 'Trims whitespace, enforces base-10 integers inside ±1,000,000, and exits cleanly on q/quit or EOF.'
+        },
+        {
+          key: 'mismatch',
+          label: 'MISMATCH',
+          criteria: 'Contradiction & Stats',
+          meaning: 'Flags inconsistent yes/no answers when the final candidate is rejected, and records bestScores[4].'
+        }
+      ],
+      loopSteps: [
+        { step: '01', title: 'Select Range', desc: 'Pick Easy (1–50), Medium (1–100), Hard (1–500), or any signed Custom range.' },
+        { step: '02', title: 'Show Cap', desc: 'calculateMaxQuestions() computes exact ⌈log₂(span)⌉ limit before play.' },
+        { step: '03', title: 'Ask Midpoint', desc: 'Prints Q# and current [low, high], asking if the secret lies in [low, mid].' },
+        { step: '04', title: 'Halve Bounds', desc: 'y/yes sets high = mid; n/no sets low = mid + 1 until one number remains.' },
+        { step: '05', title: 'Confirm / Catch', desc: 'Confirms the final candidate — or flags RoundOutcome::Mismatch on conflict.' },
+        { step: '06', title: 'Score & Summary', desc: 'Updates fewest questions per mode and displays average stats on exit.' }
+      ],
+      explorerTabs: [
+        {
+          id: 'ranges',
+          label: 'Ranges',
+          items: [
+            { title: '1. Easy', desc: '1 to 50 — at most 6 yes/no questions' },
+            { title: '2. Medium', desc: '1 to 100 — at most 7 yes/no questions' },
+            { title: '3. Hard', desc: '1 to 500 — at most 9 yes/no questions' },
+            { title: '4. Custom', desc: '−1,000,000 to 1,000,000 (up to 21 Qs max)' }
+          ]
+        },
+        {
+          id: 'controls',
+          label: 'Controls',
+          items: [
+            { title: '1 – 4', desc: 'Choose Easy, Medium, Hard, or Custom range' },
+            { title: 'Enter', desc: 'Confirm once your secret number is ready' },
+            { title: 'y / yes', desc: 'Secret number is inside [low, mid]' },
+            { title: 'n / no', desc: 'Secret number is outside [low, mid]' },
+            { title: 'q / quit', desc: 'Cancel current round or exit cleanly' },
+            { title: 'EOF', desc: 'Handled safely without infinite prompts' }
+          ]
+        },
+        {
+          id: 'windows',
+          label: 'Windows (MinGW)',
+          code: 'g++ -Wall -Wextra -Werror -pedantic -std=c++14 main.cpp -o number_guess.exe\n.\\number_guess.exe'
+        },
+        {
+          id: 'posix',
+          label: 'Linux / macOS',
+          code: 'g++ -Wall -Wextra -Werror -pedantic -std=c++14 main.cpp -o number_guess\n./number_guess'
+        },
+        {
+          id: 'api',
+          label: 'Core Functions',
+          items: [
+            { title: 'calculateMaxQuestions()', desc: 'Computes exact ⌈log₂(max − min + 1)⌉ via power doubling' },
+            { title: 'parseInt()', desc: 'Strictly parses signed base-10 ints within ±1,000,000' },
+            { title: 'readIntInRange()', desc: 'Loops with range checks, trim(), q/Q quit & EOF handling' },
+            { title: 'readYesNo()', desc: 'Accepts y/yes/n/no (case-insensitive) plus quit & EOF' },
+            { title: 'playRound()', desc: 'Runs midpoint binary search & detects answer mismatches' },
+            { title: 'displaySessionSummary()', desc: 'Prints rounds, wins, mismatches, quits & average Qs' }
+          ]
+        }
+      ],
+      modules: [
+        { path: 'main.cpp', desc: 'Difficulty presets, binary-search engine, strict parsers & session summary (432 LOC)' },
+        { path: 'README.md', desc: 'Example gameplay, range table, controls & Windows / Linux / macOS run guide' },
+        { path: '.gitignore', desc: 'Ignores compiled binaries (*.exe, *.out, *.o, number_guess, build/) & notes' },
+        { path: 'g++ -std=c++14', desc: 'Zero-dependency build using <iomanip>, <iostream> & <string> under -Werror -pedantic' }
+      ],
+      limitations: [
+        'Plain-text CLI only — no GUI window or ANSI color styling.',
+        'Fewest-question best scores persist in memory for the current session only.',
+        'Single mode (computer guesses your number) rather than two-way guessing.'
+      ]
+    }
   },
   {
     id: 'multi-portfolio',
